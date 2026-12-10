@@ -69,9 +69,10 @@ export default function AddToCart({ product, quantity: controlledQuantity, hideQ
                 disabled={!product.inStock}
                 aria-label={product.inStock ? `Add ${product.name || 'product'} to cart` : 'Out of stock'}
                 title={product.inStock ? 'Add to Cart' : 'Out of stock'}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_16px_-8px_rgba(21,128,61,0.9)] transition-[transform,background-color] hover:bg-navy active:scale-95 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:shadow-none"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-semibold xl:w-auto xl:px-4 text-white shadow-[0_8px_16px_-8px_rgba(21,128,61,0.9)] transition-[transform,background-color] hover:bg-navy active:scale-95 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:shadow-none"
             >
                 <IconCart size={20} weight="bold" aria-hidden="true" />
+                <span className="hidden xl:inline" aria-hidden="true">Add</span>
             </button>
         )
     }

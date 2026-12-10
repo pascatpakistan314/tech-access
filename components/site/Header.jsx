@@ -35,7 +35,7 @@ export default function Header({ name, categories = [], featured = null, dealsUn
     }, [searchOpen])
 
     return (
-        <header ref={headerRef} data-site-header="true" className={`border-b border-line bg-white ${searchOpen ? '' : 'max-md:h-[85px] max-md:overflow-hidden'}`}>
+        <header ref={headerRef} data-site-header="true" className={`site-header border-b border-line bg-white ${searchOpen ? '' : 'max-md:h-[85px] max-md:overflow-hidden'}`}>
             <div className="overflow-hidden bg-navy text-white">
                 <p className="flex h-7 items-center justify-center px-3 text-[11px] md:hidden">
                     <span className="truncate">{messages[message]}</span>

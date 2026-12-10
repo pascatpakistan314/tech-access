@@ -113,7 +113,7 @@ export default function CartDrawer({ products = [] }) {
                     )}
                     {lines.length > 0 && addons.length > 0 && (
                         <section className="mt-6 border-t border-line pt-4" aria-labelledby="drawer-addons">
-                            <h3 id="drawer-addons" className="text-sm font-semibold text-ink">Add to your order</h3>
+                            <h3 id="drawer-addons" className="text-sm font-semibold text-ink">{remaining > 0 ? `Add ${formatMoney(remaining)} more for free delivery` : 'Add to your order'}</h3>
                             <ul className="mt-3 space-y-3">
                                 {addons.map((item) => (
                                     <li key={item.id} className="flex items-center gap-3">

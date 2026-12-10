@@ -55,3 +55,19 @@ Audited the live store on phone and desktop, then compared it with Pakistani tec
 - `npm test`: 20 of 21; the one that fails needs network access to the live store.
 
 Prepared by Pascat Graphics & Marketing Company
+
+## Round 3: premium grid and buying flow (December 2026)
+
+Built after reviewing 16 Pakistani stores (Login, Ronin, Amaze, Zero Lifestyle and others).
+
+| Area | Change |
+| --- | --- |
+| Product cards | Neutral studio photo wells, larger corners, one quiet glass status label (New, Bestseller, Under Rs 1,000, Free delivery) on the photo. The discount moved off the photo to a small "-10%" pill beside the price. "Add" button with a label on wide screens. |
+| Home page | "Shop by department" pill tabs that switch one product row, with a "View all" button per department. |
+| Header | On desktop the header follows the page, lightly frosted. |
+| Product page | Four promises (delivery, cash on delivery, 7-day returns, checked before dispatch) sit directly under the buy buttons, with a "Not sure it fits?" WhatsApp line. Page titles end in "Price in Pakistan". |
+| Cart drawer | The add-on row is headed "Add Rs X more for free delivery" until the threshold is met. |
+
+Checks: build and lint pass; W3C checker 0 errors and 0 warnings on 7 page types; 10 of 10 browser tests pass.
+
+Prepared by Pascat Graphics & Marketing Company

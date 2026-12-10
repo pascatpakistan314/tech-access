@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
     }
     const customTitle = product.metaTitle && product.metaTitle !== product.name
     return pageMetadata({
-        title: customTitle ? { absolute: product.metaTitle } : product.name,
+        title: customTitle ? { absolute: product.metaTitle } : `${product.name} Price in Pakistan`,
         description: product.metaDescription || product.description || fallbackDescription(product),
         path: `/product/${product.slug}`,
         image: product.images?.[0],

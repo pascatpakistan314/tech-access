@@ -52,6 +52,7 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
         { icon: IconTruck, title: 'Nationwide delivery', text: `${formatMoney(site.shipping.multan)} Multan · ${formatMoney(site.shipping.pakistan)} others · free over ${formatMoney(site.shipping.freeOver)}` },
         { icon: IconMoney, title: 'Cash on delivery', text: 'Pay when the parcel arrives' },
         { icon: IconReturns, title: '7-day returns', text: 'Defective, damaged or wrong items' },
+        { icon: IconShield, title: 'Checked before dispatch', text: 'Packed in Multan' },
     ]
     return (
         <div className="pb-28 md:pb-0">
@@ -71,6 +72,22 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
                     <IconWhatsApp size={20} /> Order on WhatsApp
                 </a>
             </div>
+            {/* Promises sit directly under the buy buttons, where the decision is made. */}
+            <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {cards.map((card) => (
+                    <li key={card.title} className="flex items-center gap-2 rounded-card bg-mint px-3 py-2.5 sm:flex-col sm:items-start sm:gap-1.5 sm:py-3">
+                        <IconBadge icon={card.icon} size={32} iconSize={18} tone="white" />
+                        <span className="min-w-0">
+                            <span className="block text-xs font-semibold leading-tight text-ink">{card.title}</span>
+                            <span className="mt-0.5 hidden text-[11px] leading-snug text-muted sm:block">{card.text}</span>
+                        </span>
+                    </li>
+                ))}
+            </ul>
+            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-2 flex min-h-11 items-center gap-2 rounded-card border border-line px-3 py-2 text-sm text-body hover:border-brand">
+                <IconWhatsApp size={20} className="shrink-0 text-brandtext" />
+                <span><span className="font-semibold text-ink">Not sure it fits your phone or car?</span> Send us a photo on WhatsApp and we will check before you order.</span>
+            </a>
             {bullets.length > 0 && (
                 <ul className="mt-4 space-y-2">
                     {bullets.map((item) => (
@@ -98,15 +115,6 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
                 </p>
                 <p className="mt-1 text-xs text-muted">Estimate after we confirm your order. Deliveries run Monday to Saturday.</p>
             </div>
-            <ul className="mt-3 grid grid-cols-3 gap-2">
-                {cards.map((card) => (
-                    <li key={card.title} className="rounded-card bg-mint p-3 text-center sm:text-left">
-                        <span className="flex justify-center sm:justify-start"><IconBadge icon={card.icon} size={36} iconSize={20} tone="white" /></span>
-                        <p className="mt-2 text-xs font-semibold text-ink sm:text-sm">{card.title}</p>
-                        <p className="mt-0.5 hidden text-xs text-muted sm:block">{card.text}</p>
-                    </li>
-                ))}
-            </ul>
             <p className="mt-3 flex items-start gap-2 text-xs text-body"><IconShield size={16} className="mt-0.5 shrink-0 text-brandtext" aria-hidden="true" /> <span>{site.warrantyLine}. <Link href="/warranty" className="text-brandtext underline">Warranty</Link> · <Link href="/returns" className="text-brandtext underline">Returns</Link></span></p>
             {showSticky && <div data-sticky-bar="true" className="fixed left-0 right-0 z-30 border-t border-line bg-white px-4 py-2 md:hidden" style={{ bottom: 'var(--nav-h)' }}>
                 <div className="flex items-center gap-2">

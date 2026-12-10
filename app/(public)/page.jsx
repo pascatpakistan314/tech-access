@@ -13,6 +13,8 @@ import { formatMoney } from "@/lib/money";
 import { IconArrowRight, IconClock, IconTag, IconTruck, IconWhatsApp, IconZap } from "@/components/site/icons";
 import Image from "next/image";
 import Link from "next/link";
+import TabRail from "@/components/site/TabRail";
+import { productInCategory } from "@/lib/catalog-query";
 
 export const revalidate = 300;
 
@@ -141,6 +143,13 @@ export default async function Home() {
     }
     const popular = [...sold, ...spread].slice(0, 10);
     const allSold = sold.length >= 10;
+
+    // Department rail: the five largest departments, each with its best sellers first, then in-stock items with photos.
+    const railTabs = categories.slice(0, 5).map((category) => {
+        const own = products.filter((product) => productInCategory(product, category.slug) && withPhoto(product));
+        const items = [...own].sort((a, b) => Number(b.inStock) - Number(a.inStock) || (b.totalSales || 0) - (a.totalSales || 0) || Number(b.id) - Number(a.id)).slice(0, 5);
+        return { slug: category.slug, name: category.name, total: category.total, items };
+    }).filter((tab) => tab.items.length >= 3);
 
     const kit = DESK_KIT.map((pattern) => findNamed(inStock, [pattern])).filter(Boolean);
     const kitTotal = kit.reduce((sum, product) => sum + (Number(product.price) || 0), 0);
@@ -275,6 +284,25 @@ export default async function Home() {
                     <Reveal className="stagger grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
                         {popular.map((product) => <ProductCard key={product.id} product={product} />)}
                     </Reveal>
+                </section>
+            )}
+
+            {/* Department tabs: one row of products per department, switched by pills */}
+            {railTabs.length > 1 && (
+                <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+                    <SectionHead eyebrow="Browse faster" title="Shop by department" href="/shop" linkLabel="All products" />
+                    <TabRail tabs={railTabs.map(({ slug, name }) => ({ id: slug, label: name }))}>
+                        {railTabs.map((tab) => (
+                            <div key={tab.slug}>
+                                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 max-lg:[&>*:nth-child(5)]:hidden md:max-lg:[&>*:nth-child(4)]:hidden">
+                                    {tab.items.map((product) => <ProductCard key={product.id} product={product} />)}
+                                </div>
+                                <p className="mt-5 text-center">
+                                    <Link href={`/category/${tab.slug}`} className="btn btn-dark">View all {tab.total} in {tab.name} <IconArrowRight size={16} /></Link>
+                                </p>
+                            </div>
+                        ))}
+                    </TabRail>
                 </section>
             )}
 
