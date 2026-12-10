@@ -692,3 +692,54 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 .bubble[data-tone="5"] .bubble-disc { background: #E0F2FE; }
 .bubble[data-tone="6"] .bubble-disc { background: #F3E8FF; }
 .bubble-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 600; color: var(--c-ink); }
+
+/* ---- Bright badge set: foil gold, gradients and a light sweep ---- */
+.badge { position: relative; overflow: hidden; isolation: isolate; }
+.badge-dark { background: linear-gradient(135deg, #FFE9A6 0%, #F7C23C 42%, #E39A0B 100%); color: #3B2300; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), inset 0 0 0 1px rgb(146 84 0 / 0.25), 0 8px 16px -8px rgb(217 119 6 / 0.75); }
+.badge-dark svg { color: #7A4A00; }
+.badge-new { background: linear-gradient(135deg, #34D27B 0%, #15803D 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(21 128 61 / 0.8); }
+.badge-free { background: linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(29 78 216 / 0.8); }
+.badge-budget { background: linear-gradient(135deg, #FDBA74 0%, #EA580C 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(234 88 12 / 0.8); }
+.badge-low { background: linear-gradient(135deg, #FB7185 0%, #BE123C 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(190 18 60 / 0.8); }
+.badge-warranty { background: linear-gradient(135deg, #A78BFA 0%, #6D28D9 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(109 40 217 / 0.8); }
+.badge-sale { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(185 28 28 / 0.8); }
+.badge-dark::after, .badge-new::after, .badge-free::after, .badge-budget::after, .badge-low::after, .badge-warranty::after, .badge-sale::after, .off-tag::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.6) 50%, transparent 68%);
+    transform: translateX(-130%);
+}
+.off-tag { position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 6px 12px -8px rgb(185 28 28 / 0.9); }
+@keyframes badge-shine { 0%, 62% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@media (prefers-reduced-motion: no-preference) {
+    .badge-dark::after, .badge-new::after, .badge-free::after, .badge-budget::after, .badge-low::after, .badge-warranty::after, .badge-sale::after, .off-tag::after { animation: badge-shine 4.2s ease-in-out infinite; }
+    .product-card:nth-child(2n) .badge::after, .product-card:nth-child(2n) .off-tag::after { animation-delay: 0.9s; }
+    .product-card:nth-child(3n) .badge::after, .product-card:nth-child(3n) .off-tag::after { animation-delay: 1.8s; }
+}
+
+/* ---- Product card: sized by its own width, so nothing collides in narrow grids ---- */
+.product-card { container-type: inline-size; }
+.card-chip { max-width: calc(100% - 4.75rem); }
+.card-chip .badge { max-width: 100%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-card:hover { border-color: rgb(21 128 61 / 0.35); box-shadow: 0 0 0 1px rgb(34 197 94 / 0.25), 0 22px 36px -22px rgb(21 128 61 / 0.55); }
+}
+/* Container widths below are the card's inner width (card width minus about 26px of padding and border). */
+@container (max-width: 190px) {
+    .card-chip { left: 0.75rem; top: 0.75rem; max-width: calc(100% - 4.375rem); }
+    .card-wish { right: 0.75rem; top: 0.75rem; }
+    .card-wish > button { width: 2.25rem; height: 2.25rem; min-width: 0; min-height: 0; }
+    .card-chip .badge { min-height: 1.3125rem; padding: 0.0625rem 0.4375rem; font-size: 0.5625rem; letter-spacing: 0.03em; }
+    .card-chip .badge svg { display: none; }
+    .card-foot { flex-wrap: wrap; row-gap: 0.5rem; }
+    .card-foot > div { flex: 1 1 100%; }
+    .card-foot > button { width: 100%; padding: 0 1rem; }
+    .card-foot > button > span { display: inline; }
+}
+@container (max-width: 140px) {
+    .card-chip .badge { font-size: 0.5rem; letter-spacing: 0; padding: 0.0625rem 0.3125rem; }
+}
+@container (max-width: 126px) {
+    .card-chip { left: 0.5rem; top: 0.5rem; max-width: calc(100% - 3.25rem); }
+    .card-wish { right: 0.5rem; top: 0.5rem; }
+    .card-wish > button { width: 2rem; height: 2rem; }
+}

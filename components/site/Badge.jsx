@@ -8,7 +8,7 @@ export default function Badge({ badge, size = 'sm', className = '' }) {
     const Icon = badge.icon ? ICONS[badge.icon] : null
     return (
         <span className={`badge badge-${badge.tone} ${size === 'md' ? 'badge-md' : ''} ${className}`}>
-            {Icon ? <Icon size={size === 'md' ? 14 : 12} weight={badge.tone === 'sale' || badge.tone === 'dark' || badge.tone === 'new' ? 'fill' : 'duotone'} aria-hidden="true" /> : null}
+            {Icon ? <Icon size={size === 'md' ? 14 : 12} weight="fill" aria-hidden="true" /> : null}
             {badge.label}
         </span>
     )

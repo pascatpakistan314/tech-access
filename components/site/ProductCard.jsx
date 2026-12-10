@@ -1,4 +1,5 @@
 import AddToCart from '@/components/site/AddToCart'
+import Badge from '@/components/site/Badge'
 import Stars from '@/components/site/Stars'
 import WishlistButton from '@/components/site/WishlistButton'
 import { getSite } from '@/config/site'
@@ -18,7 +19,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
     const second = product.images?.[1]
     const altSrc = mediaSrc(second)
     const { onSale, percent } = saleFacts(product)
-    // One quiet status label on the photo; the discount sits beside the price, where it is read.
+    // One bright status badge on the photo; the discount sits beside the price, where it is read.
     const status = cardBadges(product, site).find((badge) => badge.tone !== 'sale')
     const category = typeof product.categoryName === 'string' ? product.categoryName : ''
     return (
@@ -28,7 +29,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
             </div>
             {status && (
                 <div className="card-chip pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
-                    <span className={`chip-glass chip-${status.tone}`}>{status.label}</span>
+                    <Badge badge={status} />
                 </div>
             )}
             <Link href={`/product/${product.slug}`} className="card-link flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
