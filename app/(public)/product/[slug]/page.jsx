@@ -277,7 +277,7 @@ export default async function ProductPage({ params }) {
                 <section className="mt-14">
                     <div className="mb-5 flex items-end justify-between">
                         <h2 className="text-2xl font-semibold text-ink">Related products</h2>
-                        {product.categorySlug && <Link href={`/category/${product.categorySlug}`} className="text-sm font-medium text-brandtext">View all</Link>}
+                        {product.categorySlug && <Link href={`/category/${product.categorySlug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brandtext">View all</Link>}
                     </div>
                     <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5 max-lg:[&>*:nth-child(5)]:hidden">
                         {related.map((item) => <ProductCard key={item.id} product={item} />)}

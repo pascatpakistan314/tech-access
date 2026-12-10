@@ -69,8 +69,8 @@ export default function Header({ name, categories = [], featured = null, dealsUn
                     <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen((open) => !open)}>
                         <IconSearch size={20} />
                     </button>
-                    <Link href="/account" className="hidden h-11 items-center gap-1.5 rounded-full px-2 text-sm text-ink hover:bg-mint md:inline-flex">
-                        <IconUser size={20} /> Account
+                    <Link href="/account" aria-label="Account" className="hidden h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm text-ink hover:bg-mint md:inline-flex">
+                        <IconUser size={20} /> <span className="hidden lg:inline">Account</span>
                     </Link>
                     <WishlistLink />
                     <CartLink />

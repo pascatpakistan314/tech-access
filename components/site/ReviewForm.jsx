@@ -55,7 +55,7 @@ export default function ReviewForm({ productId }) {
             <h3 className="text-lg font-bold text-ink">Write a review</h3>
             <fieldset>
                 <legend className="field-label">Your rating</legend>
-                <div className="mt-1 flex items-center gap-0.5 sm:gap-1" onMouseLeave={() => setHover(0)}>
+                <div className="mt-1 flex flex-wrap items-center gap-0.5 sm:gap-1" onMouseLeave={() => setHover(0)}>
                     {[1, 2, 3, 4, 5].map((value) => (
                         <label key={value} className="inline-flex h-11 w-10 cursor-pointer sm:w-11 items-center justify-center rounded-full hover:bg-white" onMouseEnter={() => setHover(value)}>
                             <input type="radio" name="rating" value={value} checked={rating === value} onChange={() => setRating(value)} className="sr-only" />

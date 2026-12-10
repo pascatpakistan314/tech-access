@@ -11,9 +11,9 @@ export default function CheckoutLayout({ children }) {
         <div className="flex min-h-screen flex-col bg-[#F7F9FB]">
             <header className="border-b border-line bg-white">
                 <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-                    <Link href="/" aria-label={`${site.name} home`} className="flex h-11 items-center"><Logo /></Link>
-                    <div className="flex items-center gap-1 sm:gap-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink sm:text-sm"><IconShield size={18} className="text-brandtext" aria-hidden="true" /> Secure checkout</span>
+                    <Link href="/" aria-label={`${site.name} home`} className="flex h-11 min-w-0 items-center"><Logo /></Link>
+                    <div className="flex shrink-0 items-center gap-1 sm:gap-4">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink sm:text-sm"><IconShield size={18} className="text-brandtext" aria-hidden="true" /> <span className="max-[379px]:sr-only">Secure checkout</span></span>
                         <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-brandtext hover:bg-mint">
                             <IconWhatsApp size={18} /> <span>Help</span>
                         </a>

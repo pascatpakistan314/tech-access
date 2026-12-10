@@ -790,3 +790,7 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 /* Department tile inside the mega menu: the photo sits low and large, clear of the title. */
 .menu-tile { overflow: hidden; }
 .menu-tile .cat-tile-photo { top: auto; bottom: 0.75rem; right: 0.5rem; width: 64%; }
+
+/* Card wishlist button keeps a comfortable touch area even when drawn small. */
+.card-wish > button { position: relative; }
+.card-wish > button::after { content: ""; position: absolute; inset: -6px; border-radius: 9999px; }
