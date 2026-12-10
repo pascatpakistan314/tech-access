@@ -774,3 +774,14 @@ html[data-overlay-open="true"] body { overflow: hidden; }
     .photo-well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform 700ms ease; pointer-events: none; }
     .product-card:hover .photo-well::after { transform: translateX(120%); }
 }
+
+/* Soft brand glow behind each product photo, so plain cut-outs read as lit. */
+.product-card .photo-well {
+    background:
+        radial-gradient(58% 52% at 50% 54%, rgb(34 197 94 / 0.26) 0%, rgb(34 197 94 / 0.1) 45%, rgb(34 197 94 / 0) 72%),
+        linear-gradient(180deg, #F8FAFB 0%, #EDF0F2 100%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-card .photo-well { transition: background-size 320ms ease; background-size: 100% 100%, 100% 100%; background-position: center; background-repeat: no-repeat; }
+    .product-card:hover .photo-well { background-size: 128% 128%, 100% 100%; }
+}
