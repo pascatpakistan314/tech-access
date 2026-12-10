@@ -4,10 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { IconArrowRight, IconZap } from './icons'
+import { formatMoney } from '@/lib/money'
 
 // Positions on the stage for up to four real cut-out photos (percent of the stage box).
 const SPOTS = [
-    { left: '29%', top: '10%', width: '42%', height: '74%', z: 3 },
+    { left: '24%', top: '4%', width: '50%', height: '84%', z: 3 },
     { left: '6%', top: '44%', width: '28%', height: '42%', z: 2 },
     { left: '66%', top: '46%', width: '28%', height: '40%', z: 4 },
     { left: '50%', top: '68%', width: '19%', height: '25%', z: 5 },
@@ -70,7 +71,12 @@ export default function HeroSlider({ slides = [] }) {
             aria-label="Featured"
             className="navy-panel hero-in"
         >
-            <div className="grid">
+            <div className="hero-bgs" aria-hidden="true">
+                {slides.map((slide, slideIndex) => (
+                    <span key={slide.id} className="hero-bg" data-active={slideIndex === index ? 'true' : 'false'} style={{ background: slide.bg || undefined }} />
+                ))}
+            </div>
+            <div className="relative z-[1] grid">
                 {slides.map((slide, slideIndex) => {
                     const active = slideIndex === index
                     const Heading = slideIndex === 0 ? 'h1' : 'h2'
@@ -87,9 +93,10 @@ export default function HeroSlider({ slides = [] }) {
                         >
                             <div className="relative z-10 min-w-0">
                                 <span className="pill-accent hero-pill"><IconZap size={16} className="text-accent" /> {slide.pill}</span>
-                                <Heading className="mt-4 max-w-xl text-[1.75rem] font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+                                <Heading className="mt-4 max-w-xl text-[1.85rem] font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.5rem] lg:leading-[1.02]">
                                     {slide.title} <span className="text-accent">{slide.accent}</span>
                                 </Heading>
+                                {slide.from > 0 && <p className="hero-from">Starting at <span className="tabular">{formatMoney(slide.from)}</span></p>}
                                 {slide.text && <p className="mt-3 max-w-md text-sm text-white/95 sm:text-base">{slide.text}</p>}
                                 <div className="mt-5 flex flex-wrap gap-3">
                                     <Link href={slide.primary.href} className="btn btn-primary">{slide.primary.label} <IconArrowRight size={16} /></Link>

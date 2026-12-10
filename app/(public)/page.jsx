@@ -51,8 +51,8 @@ function SectionHead({ eyebrow, title, href, linkLabel = "View all", note }) {
     return (
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
             <div>
-                {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brandtext">{eyebrow}</p>}
-                <h2 className="mt-1 text-[28px] font-bold leading-tight text-ink sm:text-4xl">{title}</h2>
+                {eyebrow && <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brandtext"><span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-accent" />{eyebrow}</p>}
+                <h2 className="mt-2 text-[30px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">{title}</h2>
                 {note && <p className="mt-1.5 text-sm text-muted">{note}</p>}
             </div>
             {href && (
@@ -60,6 +60,14 @@ function SectionHead({ eyebrow, title, href, linkLabel = "View all", note }) {
                     {linkLabel} <IconArrowRight size={16} />
                 </Link>
             )}
+        </div>
+    );
+}
+
+function Band({ children }) {
+    return (
+        <div className="mt-16 bg-surface py-14 sm:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">{children}</div>
         </div>
     );
 }
@@ -84,33 +92,37 @@ export default async function Home() {
         {
             id: "everyday",
             pill: "Smart Tech Accessories",
+            bg: "linear-gradient(135deg, #0B1B2B 0%, #0A2A22 100%)",
             title: "Accessories for your phone, car, home and",
             accent: "everyday.",
             primary: { href: "/shop", label: "Shop Now" },
-            secondary: { href: "#categories", label: "Browse Categories" },
-            items: pick([/table fan/i, /bluetooth speaker/i, /mobile car holder/i, /tws earbuds/i]).map(cut),
+            products: pick([/table fan/i, /bluetooth speaker/i, /mobile car holder/i, /tws earbuds/i]),
         },
         {
             id: "power",
             pill: "Power & Charging",
+            bg: "linear-gradient(135deg, #0F4C3A 0%, #0B1B2B 80%)",
             title: "Stay charged at home and on the",
             accent: "go.",
             text: "Power banks, fast chargers and wireless charging, with cash on delivery.",
             primary: { href: "/category/power-and-charging", label: "Shop Power" },
-            secondary: { href: "#categories", label: "Browse Categories" },
-            items: pick([/^power bank/i, /wireless phone charger/i, /type-c fast charger/i, /fridge voltage/i]).map(cut),
+            products: pick([/^power bank/i, /wireless phone charger/i, /type-c fast charger/i, /fridge voltage/i]),
         },
         {
             id: "car",
             pill: "Car Accessories",
+            bg: "linear-gradient(135deg, #1E1B4B 0%, #0B1B2B 80%)",
             title: "Smart gadgets for every",
             accent: "drive.",
             text: "Dash cams, tyre inflators, holders and FM transmitters.",
             primary: { href: "/category/car-accessories", label: "Shop Car" },
-            secondary: { href: "#categories", label: "Browse Categories" },
-            items: pick([/dash cam/i, /portable tyre inflator/i, /fm car transmitter/i, /car vacuum/i]).map(cut),
+            products: pick([/dash cam/i, /portable tyre inflator/i, /fm car transmitter/i, /car vacuum/i]),
         },
-    ].filter((slide) => slide.items.length > 0);
+    ].map((slide) => ({
+        ...slide,
+        from: slide.products.length ? Math.min(...slide.products.map((product) => Number(product.price) || 0).filter(Boolean)) : 0,
+        items: slide.products.map(cut),
+    })).filter((slide) => slide.items.length > 0);
 
     const deals = inStock.filter((product) => product.price > 0 && product.price <= site.dealsUnder).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name));
     const budgetCover = findNamed(deals, [/type-c fast charger/i, /charger/i]) || deals.find(withPhoto);
@@ -254,12 +266,12 @@ export default async function Home() {
             {shownCategories.length > 0 && (
                 <section id="categories" className="mx-auto mt-16 max-w-7xl scroll-mt-32 px-4 sm:px-6">
                     <SectionHead eyebrow="Departments" title="Shop by category" href="/shop" linkLabel={`All ${categories.length} categories`} />
-                    <Reveal className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+                    <Reveal className="stagger grid grid-cols-2 gap-x-3 gap-y-10 pt-10 sm:gap-x-4 lg:grid-cols-3">
                         {shownCategories.map((category, index) => {
                             const src = category.cover ? mediaSrc(category.cover.images?.[0]) : "";
                             return (
                                 <Link key={category.slug} href={`/category/${category.slug}`} className="cat-tile max-sm:min-h-[12rem] max-sm:p-4" data-tone={String((index % 6) + 1)}>
-                                    <span className="relative z-10 max-w-[92%] sm:max-w-[70%]">
+                                    <span className="relative z-10 max-w-[56%] sm:max-w-[52%]">
                                         <span className="flex items-center gap-1.5 font-display text-lg font-bold leading-tight sm:text-[26px]">{category.name}</span>
                                         <span className="mt-1.5 block text-xs font-medium opacity-80 sm:text-sm">{category.total} {category.total === 1 ? "product" : "products"}</span>
                                     </span>
@@ -274,7 +286,8 @@ export default async function Home() {
 
             {/* Popular products */}
             {popular.length > 0 && (
-                <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+                <Band>
+                <section>
                     <SectionHead
                         eyebrow={allSold ? "Best sellers" : "Popular"}
                         title={allSold ? "What Pakistan is buying" : "Popular right now"}
@@ -285,6 +298,7 @@ export default async function Home() {
                         {popular.map((product) => <ProductCard key={product.id} product={product} />)}
                     </Reveal>
                 </section>
+                </Band>
             )}
 
             {/* Department tabs: one row of products per department, switched by pills */}
@@ -352,7 +366,8 @@ export default async function Home() {
 
             {/* Budget list */}
             {deals.length > 0 && (
-                <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+                <Band>
+                <section>
                     <SectionHead eyebrow="Everyday prices" title="Budget picks" href={`/shop?max=${site.dealsUnder}`} linkLabel={`All ${deals.length} picks`} />
                     <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
                         {deals.slice(0, 8).map((product) => (
@@ -371,6 +386,7 @@ export default async function Home() {
                         ))}
                     </ul>
                 </section>
+                </Band>
             )}
 
             {/* Reviews only when real reviews exist */}

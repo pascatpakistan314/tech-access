@@ -17,7 +17,8 @@ import { formatMoney } from "@/lib/money";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { featureBullets, specsFromProduct, splitDescription, subtitleFromShort, videoFromHtml } from "@/lib/product-facts";
 import { absoluteImage, absoluteUrl, pageMetadata } from "@/lib/seo";
-import { IconArrowRight, IconCheck } from "@/components/site/icons";
+import { IconArrowRight, IconCheck, IconCheckCircle, IconWhatsApp } from "@/components/site/icons";
+import Reveal from "@/components/site/Reveal";
 import TrustStrip from "@/components/site/TrustStrip";
 import Badge from "@/components/site/Badge";
 import { saleFacts, statusBadges } from "@/lib/badges";
@@ -212,7 +213,29 @@ export default async function ProductPage({ params }) {
                 </div>
             </div>
             <ProductTabs tabs={tabs} />
+            {bullets.length > 0 && (
+                <section aria-labelledby="box-title" className="mt-12">
+                    <h2 id="box-title" className="text-2xl font-semibold text-ink sm:text-3xl">What you get</h2>
+                    <Reveal className="stagger mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {bullets.map((point) => (
+                            <div key={point} className="flex items-start gap-3 rounded-card border border-line bg-white p-4 text-sm leading-6 text-ink">
+                                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint text-brandtext"><IconCheckCircle size={20} weight="duotone" aria-hidden="true" /></span>
+                                <span>{point}</span>
+                            </div>
+                        ))}
+                    </Reveal>
+                </section>
+            )}
             <section id="reviews" aria-labelledby="reviews-title" className={`card mt-10 scroll-mt-32 ${product.reviewCount > 0 || reviews.length > 0 ? "p-5 sm:p-8" : "p-4 sm:p-5"}`}>
+                {!(product.reviewCount > 0) && reviews.length === 0 && (
+                    <div className="navy-panel mb-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                        <div className="relative z-10">
+                            <p className="text-lg font-bold text-white">Questions before you buy?</p>
+                            <p className="mt-1 text-sm text-white/85">Ask us on WhatsApp about fit, compatibility or delivery. {site.hours}.</p>
+                        </div>
+                        <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lime relative z-10 shrink-0"><IconWhatsApp size={18} weight="bold" aria-hidden="true" /> Ask on WhatsApp</a>
+                    </div>
+                )}
                 <ReviewList productId={product.id} productName={product.name} average={product.averageRating} count={product.reviewCount} reviews={reviews} />
             </section>
             {extras.length > 0 && (
