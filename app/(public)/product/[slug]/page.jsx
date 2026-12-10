@@ -1,0 +1,249 @@
+import Breadcrumbs from "@/components/site/Breadcrumbs";
+import Gallery from "@/components/site/Gallery";
+import JsonLd from "@/components/site/JsonLd";
+import ProductCard from "@/components/site/ProductCard";
+import ProductPurchase from "@/components/site/ProductPurchase";
+import ProductTabs from "@/components/site/ProductTabs";
+import RecentlyViewed from "@/components/site/RecentlyViewed";
+import ReviewList from "@/components/site/ReviewList";
+import Stars from "@/components/site/Stars";
+import { getSite } from "@/config/site";
+import { getCatalog, getProduct, getReviewsForProduct } from "@/lib/catalog";
+import { productInCategory } from "@/lib/catalog-query";
+import { pickAddons } from "@/lib/addons";
+import { categoryCopy } from "@/lib/category-copy";
+import { sanitizeHtml } from "@/lib/html";
+import { formatMoney } from "@/lib/money";
+import { imageAlt, mediaSrc } from "@/lib/media";
+import { featureBullets, specsFromProduct, splitDescription, subtitleFromShort, videoFromHtml } from "@/lib/product-facts";
+import { absoluteImage, absoluteUrl, pageMetadata } from "@/lib/seo";
+import { IconArrowRight, IconCheck } from "@/components/site/icons";
+import TrustStrip from "@/components/site/TrustStrip";
+import Badge from "@/components/site/Badge";
+import { priceBadge, saleFacts, statusBadges } from "@/lib/badges";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+
+export const revalidate = 300;
+
+export async function generateMetadata({ params }) {
+    const { slug } = await params;
+    const product = await getProduct(slug);
+    if (!product || /^\d+$/.test(slug)) {
+        return pageMetadata({ title: "Product", description: "Product", path: "/shop" });
+    }
+    const customTitle = product.metaTitle && product.metaTitle !== product.name
+    return pageMetadata({
+        title: customTitle ? { absolute: product.metaTitle } : product.name,
+        description: product.metaDescription || product.description,
+        path: `/product/${product.slug}`,
+        image: product.images?.[0],
+        alt: product.images?.[0]?.alt || product.name,
+    });
+}
+
+export default async function ProductPage({ params }) {
+    const { slug } = await params;
+    let product = await getProduct(slug);
+    if (!product) notFound();
+    if (/^\d+$/.test(slug) && product.slug && product.slug !== slug) redirect(`/product/${product.slug}`);
+    const [catalog, reviews] = await Promise.all([getCatalog(), getReviewsForProduct(product.id)]);
+    if (reviews.length) {
+        product = { ...product, rating: reviews, reviewCount: Math.max(product.reviewCount || 0, reviews.length) };
+    }
+    const site = getSite();
+    const { onSale, saved, percent: savedPercent } = saleFacts(product);
+    const pageBadges = [priceBadge(product, site), ...statusBadges(product, site), product.inStock ? { key: "cod", label: "COD available", tone: "cod" } : null].filter(Boolean).slice(0, 4);
+    const subtitle = subtitleFromShort(product.shortHtml);
+    const bullets = featureBullets(product.shortHtml, product.descriptionHtml);
+    const specs = specsFromProduct(product.attributes);
+    const description = splitDescription(product.shortHtml, product.descriptionHtml);
+    const video = videoFromHtml(`${product.shortHtml || ""} ${product.descriptionHtml || ""}`);
+    const related = catalog.products.filter((item) => item.id !== product.id && productInCategory(item, product.categorySlug)).slice(0, 5);
+    // 2.8: picks from other categories, in stock, ranked by real orders. Labelled honestly (not "bought together").
+    const sameCategory = catalog.products.filter((item) => productInCategory(item, product.categorySlug)).map((item) => item.id);
+    const extras = pickAddons(catalog.products, [product.id, ...sameCategory], { limit: 4, maxPrice: Math.max(1000, product.price) });
+    const banners = catalog.categories.filter((category) => category.slug !== product.categorySlug).slice(0, 3);
+    const crumbs = [
+        { name: "Home", href: "/" },
+        ...(product.categorySlug ? [{ name: product.categoryName, href: `/category/${product.categorySlug}` }] : []),
+        { name: product.name },
+    ];
+    const image = absoluteImage(product.images?.[0]);
+    const productLd = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        description: product.metaDescription || product.description,
+        sku: product.id,
+        image: image ? [image] : undefined,
+        category: product.categoryName,
+        offers: {
+            "@type": "Offer",
+            priceCurrency: "PKR",
+            price: String(Math.round(product.price)),
+            availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            url: absoluteUrl(`/product/${product.slug}`),
+        },
+    };
+    if (product.reviewCount > 0 && product.averageRating > 0) {
+        productLd.aggregateRating = {
+            "@type": "AggregateRating",
+            ratingValue: product.averageRating,
+            reviewCount: product.reviewCount,
+        };
+    }
+    const tabs = [
+        {
+            id: "description",
+            label: "Product Description",
+            content: (
+                <div className={specs.length ? "grid gap-6 lg:grid-cols-[1.4fr_0.8fr]" : ""}>
+                    <div>
+                        {description.lead && <p className="text-lg leading-7 text-ink">{description.lead}</p>}
+                        {(description.body || !description.lead) && (
+                            <div className="product-copy text-ink" dangerouslySetInnerHTML={{ __html: sanitizeHtml(description.body || product.descriptionHtml || `<p>${product.description}</p>`) }} />
+                        )}
+                    </div>
+                    {specs.length > 0 && (
+                        <aside className="h-fit rounded-card bg-mint p-4">
+                            <h3 className="font-semibold text-ink">Key specifications</h3>
+                            <ul className="mt-3 space-y-2 text-sm">
+                                {specs.map((spec) => (
+                                    <li key={spec.name} className="flex gap-2">
+                                        <IconCheck className="mt-0.5 shrink-0 text-brandtext" size={16} aria-hidden="true" />
+                                        <span><span className="font-medium text-ink">{spec.name}:</span> {spec.value}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </aside>
+                    )}
+                </div>
+            ),
+        },
+    ];
+    if (specs.length) {
+        tabs.push({
+            id: "specs",
+            label: "Specifications",
+            content: (
+                <table className="w-full text-sm">
+                    <tbody>
+                        {specs.map((spec) => (
+                            <tr key={spec.name} className="border-t border-line">
+                                <th scope="row" className="py-2 pr-4 text-left font-medium text-ink">{spec.name}</th>
+                                <td className="py-2 text-body">{spec.value}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            ),
+        });
+    }
+    tabs.push({
+        id: "shipping",
+        label: "Shipping & Return",
+        content: (
+            <div className="space-y-3 text-sm leading-6 text-ink">
+                <p>{site.shippingLine}</p>
+                <p>{site.returnsLine}. {site.warrantyLine}</p>
+                <p><Link href="/shipping" className="inline-flex min-h-11 items-center text-brandtext underline">Shipping</Link> · <Link href="/returns" className="inline-flex min-h-11 items-center text-brandtext underline">Returns</Link> · <Link href="/warranty" className="inline-flex min-h-11 items-center text-brandtext underline">Warranty</Link></p>
+            </div>
+        ),
+    });
+
+    return (
+        <>
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8">
+            <JsonLd data={[
+                productLd,
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: crumbs.map((crumb, index) => ({
+                        "@type": "ListItem",
+                        position: index + 1,
+                        name: crumb.name,
+                        item: absoluteUrl(crumb.href || `/product/${product.slug}`),
+                    })),
+                },
+            ]} />
+            <Breadcrumbs items={crumbs} />
+            <div className="grid items-start gap-8 lg:grid-cols-2">
+                <Gallery images={product.images} name={product.name} saleLabel={onSale && savedPercent > 0 ? `-${savedPercent}%` : ""} video={video} />
+                <div>
+                    <h1 className="text-2xl font-semibold leading-tight text-ink sm:text-4xl">{product.name}</h1>
+                    {pageBadges.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                            {pageBadges.map((badge) => <Badge key={badge.key} badge={badge} size="md" />)}
+                        </div>
+                    )}
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                        <p data-product-price="true" className="text-3xl font-semibold text-brandtext sm:text-4xl">{formatMoney(product.price)}</p>
+                        <p className={`inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold ${product.inStock ? "bg-mint text-brandtext" : "bg-line text-muted"}`}>{product.inStock && <IconCheck size={14} aria-hidden="true" />}{product.inStock ? "In stock" : "Out of stock"}</p>
+                    </div>
+                    {subtitle && <p className="mt-2 line-clamp-2 text-sm text-muted md:line-clamp-none">{subtitle}</p>}
+                    {product.reviewCount > 0 ? (
+                        <a href="#reviews" className="mt-1 inline-flex min-h-11 items-center"><Stars rating={product.averageRating} count={product.reviewCount} /></a>
+                    ) : (
+                        <a href="#reviews" className="mt-1 inline-flex min-h-11 items-center text-sm text-brandtext underline">Be the first to review</a>
+                    )}
+                    {onSale && savedPercent > 0 && (
+                        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                            <span className="text-muted line-through">{formatMoney(product.mrp)}</span>
+                            <span className="rounded-full bg-mint px-2 py-0.5 text-xs font-medium text-brandtext">Save {formatMoney(saved)} ({savedPercent}%)</span>
+                        </p>
+                    )}
+                    <ProductPurchase product={{ id: product.id, name: product.name, inStock: product.inStock, price: product.price }} url={absoluteUrl(`/product/${product.slug}`)} bullets={bullets} />
+                </div>
+            </div>
+            <ProductTabs tabs={tabs} />
+            <section id="reviews" aria-labelledby="reviews-title" className={`card mt-10 scroll-mt-32 ${product.reviewCount > 0 || reviews.length > 0 ? "p-5 sm:p-8" : "p-4 sm:p-5"}`}>
+                <ReviewList productId={product.id} productName={product.name} average={product.averageRating} count={product.reviewCount} reviews={reviews} />
+            </section>
+            {extras.length > 0 && (
+                <section className="mt-14" aria-labelledby="extras-title">
+                    <h2 id="extras-title" className="mb-5 text-2xl font-semibold text-ink">You may also need</h2>
+                    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                        {extras.map((item) => <ProductCard key={item.id} product={item} />)}
+                    </div>
+                </section>
+            )}
+            {related.length > 0 && (
+                <section className="mt-14">
+                    <div className="mb-5 flex items-end justify-between">
+                        <h2 className="text-2xl font-semibold text-ink">Related products</h2>
+                        {product.categorySlug && <Link href={`/category/${product.categorySlug}`} className="text-sm font-medium text-brandtext">View all</Link>}
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5 max-lg:[&>*:nth-child(5)]:hidden">
+                        {related.map((item) => <ProductCard key={item.id} product={item} />)}
+                    </div>
+                </section>
+            )}
+            {banners.length > 0 && (
+                <nav aria-label="More departments" className="mt-10 grid gap-4 md:grid-cols-3">
+                    {banners.map((category) => {
+                        const copy = categoryCopy(category.slug, category.name);
+                        const photo = category.image?.src ? category.image : catalog.products.find((item) => productInCategory(item, category.slug) && item.images?.[0])?.images?.[0];
+                        return (
+                            <Link key={category.slug} href={`/category/${category.slug}`} className="lift navy-panel flex min-h-40 items-center p-5">
+                                <span className="relative z-10 max-w-[60%]">
+                                    <span className="block text-lg font-semibold">{category.name}</span>
+                                    <span className="mt-1 block text-sm text-white/95">{copy.text}</span>
+                                    <span className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold">Shop now <IconArrowRight size={16} aria-hidden="true" /></span>
+                                </span>
+                                {mediaSrc(photo) && <Image src={mediaSrc(photo)} alt={imageAlt(photo, category.name)} width={220} height={220} sizes="160px" className="absolute right-3 top-1/2 max-h-32 w-auto -translate-y-1/2 object-contain" />}
+                            </Link>
+                        );
+                    })}
+                </nav>
+            )}
+            </div>
+            <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6"><TrustStrip variant="card" /></div>
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+                <RecentlyViewed currentId={product.id} products={catalog.products.map((item) => ({ id: item.id, slug: item.slug, name: item.name, price: item.price, image: item.images?.[0] }))} />
+            </div>
+        </>
+    );
+}

@@ -1,0 +1,3 @@
+Inter and Inter Tight are by Rasmus Andersson and the Inter Project Authors (https://github.com/rsms/inter).
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Latin subset, variable weight, taken from the Fontsource packages @fontsource-variable/inter and @fontsource-variable/inter-tight.

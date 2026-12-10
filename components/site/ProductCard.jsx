@@ -1,0 +1,62 @@
+import AddToCart from '@/components/site/AddToCart'
+import Stars from '@/components/site/Stars'
+import WishlistButton from '@/components/site/WishlistButton'
+import { getSite } from '@/config/site'
+import { imageAlt, mediaSrc } from '@/lib/media'
+import { formatMoney } from '@/lib/money'
+import { cardBadges, saleFacts } from '@/lib/badges'
+import Badge from './Badge'
+import Image from 'next/image'
+import Link from 'next/link'
+
+// Badges follow lib/badges.js: one price badge on top, one status badge under it, all catalogue facts.
+export default function ProductCard({ product, priority = false, headingLevel = 3 }) {
+    const Heading = headingLevel === 2 ? 'h2' : 'h3'
+    const site = getSite()
+    const image = product.images?.[0]
+    const src = mediaSrc(image)
+    const { onSale } = saleFacts(product)
+    const badges = cardBadges(product, site)
+    const category = typeof product.categoryName === 'string' ? product.categoryName : ''
+    return (
+        <article className="product-card group relative flex h-full flex-col p-2.5 sm:p-3">
+            <div className="absolute right-4 top-4 z-10 sm:right-5 sm:top-5">
+                <WishlistButton id={product.id} name={product.name} compact />
+            </div>
+            {badges.length > 0 && (
+                <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col items-start gap-1.5 sm:left-5 sm:top-5">
+                    {badges.map((badge) => <Badge key={badge.key} badge={badge} />)}
+                </div>
+            )}
+            <Link href={`/product/${product.slug}`} className="flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                <div className="photo-well flex aspect-square w-full items-center justify-center overflow-hidden">
+                    {src ? (
+                        <Image
+                            src={src}
+                            alt={imageAlt(image, product.name)}
+                            width={400}
+                            height={400}
+                            priority={priority}
+                            className="product-photo h-[86%] w-[86%] object-contain drop-shadow-[0_14px_16px_rgba(11,27,43,0.18)]"
+                            sizes="(max-width: 640px) 45vw, 240px"
+                        />
+                    ) : (
+                        <p className="px-4 text-center text-sm text-muted">Photo coming soon</p>
+                    )}
+                </div>
+                <div className="flex flex-1 flex-col px-1.5 pt-3">
+                    {category && <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted">{category}</p>}
+                    <Heading className="mt-1 line-clamp-2 min-h-[2.5rem] font-sans text-[15px] font-semibold leading-5 tracking-normal text-ink group-hover:text-brandtext">{product.name}</Heading>
+                    <Stars rating={product.averageRating} count={product.reviewCount} />
+                </div>
+            </Link>
+            <div className="mt-auto flex items-end justify-between gap-2 px-1.5 pb-1 pt-2">
+                <div className="min-w-0">
+                    <p data-product-price className="tabular whitespace-nowrap text-base font-bold leading-6 text-ink sm:text-xl">{formatMoney(product.price)}</p>
+                    {onSale && <p className="text-xs text-muted"><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></p>}
+                </div>
+                <AddToCart product={product} variant="card" />
+            </div>
+        </article>
+    )
+}
