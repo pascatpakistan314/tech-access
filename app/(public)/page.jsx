@@ -10,7 +10,8 @@ import { getCatalog, getRecentReviews } from "@/lib/catalog";
 import { coverProduct } from "@/lib/category-covers";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { formatMoney } from "@/lib/money";
-import { IconArrowRight, IconBag, IconChecked, IconClock, IconMoney, IconTag, IconTruck, IconWhatsApp, IconZap, IconBadge } from "@/components/site/icons";
+import { IconArrowRight, IconBag, IconChecked, IconClock, IconMapPin, IconMoney, IconPhone, IconTag, IconTruck, IconWhatsApp, IconZap, IconBadge, renderCategoryIcon } from "@/components/site/icons";
+import OpenStatus from "@/components/site/OpenStatus";
 import Image from "next/image";
 import Link from "next/link";
 import TabRail from "@/components/site/TabRail";
@@ -266,6 +267,27 @@ export default async function Home() {
                 <TrustStrip variant="card" />
             </div>
 
+            {/* Quick category row: round photo bubbles, phones and tablets only */}
+            {categories.length > 0 && (
+                <nav aria-label="Quick categories" className="bubble-row mx-auto mt-6 max-w-7xl lg:hidden">
+                    <ul className="flex gap-3 overflow-x-auto px-4 pb-2 sm:px-6">
+                        {categories.map((category, index) => {
+                            const src = category.cover ? mediaSrc(category.cover.images?.[0]) : "";
+                            return (
+                                <li key={category.slug} className="shrink-0">
+                                    <Link href={`/category/${category.slug}`} className="bubble" data-tone={String((index % 6) + 1)}>
+                                        <span className="bubble-disc">
+                                            {src ? <Image src={src} alt="" width={120} height={120} sizes="72px" className="h-full w-full object-contain" /> : renderCategoryIcon(category.slug, { size: 28, weight: "duotone" })}
+                                        </span>
+                                        <span className="bubble-label">{category.name.split(" & ")[0].replace(/ Accessories$/, "") || category.name}</span>
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </nav>
+            )}
+
             {/* Multicolour category tiles */}
             {shownCategories.length > 0 && (
                 <section id="categories" className="mx-auto mt-16 max-w-7xl scroll-mt-32 px-4 sm:px-6">
@@ -426,6 +448,44 @@ export default async function Home() {
                         </div>
                     ))}
                 </Reveal>
+            </section>
+
+            {/* Good to know: top questions answered from store facts, plus the store card with live hours */}
+            <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+                <SectionHead eyebrow="Good to know" title="Questions, answered" href="/faqs" linkLabel="All FAQs" />
+                <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+                    <div className="space-y-3">
+                        {[
+                            ["How much is delivery?", `${formatMoney(site.shipping.multan)} in ${site.shipping.city}, ${formatMoney(site.shipping.pakistan)} for other cities, and free on orders over ${formatMoney(site.shipping.freeOver)}.`],
+                            ["How long does delivery take?", `${site.shipping.city}: ${site.shipping.multanDays}. Other cities: ${site.shipping.otherDays}. Deliveries run Monday to Saturday.`],
+                            ["Can I pay cash on delivery?", "Yes. Cash on delivery is available nationwide."],
+                            ["What is your return policy?", `${site.returnsLine}. The item should be in its original packaging with all accessories.`],
+                            ["What warranty do products have?", `${site.warrantyLine}.`],
+                        ].map(([question, answer]) => (
+                            <details key={question} className="faq">
+                                <summary>{question}<span className="faq-mark" aria-hidden="true" /></summary>
+                                <p>{answer}</p>
+                            </details>
+                        ))}
+                    </div>
+                    <aside className="store-card" aria-label="Our store">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Our store · {site.address.city}</p>
+                            <OpenStatus spec={site.hoursSpec} />
+                        </div>
+                        <h3 className="mt-3 text-2xl font-bold text-white">{site.name}</h3>
+                        <ul className="mt-4 space-y-3 text-sm text-white/90">
+                            <li className="flex items-start gap-3"><IconBadge icon={IconMapPin} size={36} iconSize={18} tone="navy" /><span className="pt-1.5">{site.address.line}</span></li>
+                            <li className="flex items-start gap-3"><IconBadge icon={IconClock} size={36} iconSize={18} tone="navy" /><span className="pt-1.5">{site.hours}</span></li>
+                            <li className="flex items-start gap-3"><IconBadge icon={IconTruck} size={36} iconSize={18} tone="navy" /><span className="pt-1.5">Orders are checked and packed here, then sent across Pakistan.</span></li>
+                        </ul>
+                        <div className="mt-6 flex flex-wrap gap-2.5">
+                            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lime"><IconWhatsApp size={18} weight="bold" /> WhatsApp us</a>
+                            <a href={`tel:${site.phoneDisplay.replace(/\s/g, "")}`} className="btn btn-ghost-light"><IconPhone size={18} /> {site.phoneDisplay}</a>
+                            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.line)}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light"><IconMapPin size={18} /> Directions</a>
+                        </div>
+                    </aside>
+                </div>
             </section>
 
             {/* Order help */}

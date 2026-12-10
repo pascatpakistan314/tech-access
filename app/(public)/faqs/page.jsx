@@ -57,9 +57,9 @@ export default function FaqsPage() {
                     <h2 className="text-xl font-semibold text-ink">{group.title}</h2>
                     <div className="mt-3 space-y-3">
                         {group.items.map(([question, answer]) => (
-                            <details key={question} className="card p-4">
-                                <summary className="flex min-h-11 cursor-pointer items-center font-medium text-ink">{question}</summary>
-                                <p className="mt-2 text-sm leading-6 text-body">{answer}</p>
+                            <details key={question} className="faq">
+                                <summary>{question}<span className="faq-mark" aria-hidden="true" /></summary>
+                                <p>{answer}</p>
                             </details>
                         ))}
                     </div>

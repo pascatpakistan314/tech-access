@@ -32,6 +32,8 @@ export function getSite() {
             line: 'Zakriya Town, Street 23, Multan, Punjab, Pakistan',
         },
         hours: 'Monday to Saturday, 10am to 7pm',
+        // Same hours in machine form, for the live open/closed status. Days: 0 = Sunday.
+        hoursSpec: { days: [1, 2, 3, 4, 5, 6], open: 10, close: 19, timeZone: 'Asia/Karachi' },
         dealsUnder: 1000,
         announcement: `Delivery all over Pakistan · Cash on delivery · ${RETURNS_LINE}`,
         returnsLine: RETURNS_LINE,
