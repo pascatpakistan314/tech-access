@@ -17,7 +17,7 @@ import { formatMoney } from "@/lib/money";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { featureBullets, specsFromProduct, splitDescription, subtitleFromShort, videoFromHtml } from "@/lib/product-facts";
 import { absoluteImage, absoluteUrl, pageMetadata } from "@/lib/seo";
-import { IconArrowRight, IconCheck, IconCheckCircle, IconChecked, IconMoney, IconReturns, IconShield, IconTag, IconTruck, IconWhatsApp } from "@/components/site/icons";
+import { IconArrowRight, IconCheck, IconCheckCircle, IconChecked, IconMoney, IconReturns, IconShield, IconTag, IconTruck, IconWhatsApp, IconBadge } from "@/components/site/icons";
 import Reveal from "@/components/site/Reveal";
 import TrustStrip from "@/components/site/TrustStrip";
 import Badge from "@/components/site/Badge";
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }) {
                             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                                 {glance.map((fact) => (
                                     <li key={fact.name} className="flex items-start gap-3">
-                                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-brandtext shadow-sm"><fact.Icon size={20} weight="duotone" aria-hidden="true" /></span>
+                                        <IconBadge icon={fact.Icon} size={40} iconSize={20} />
                                         <p className="min-w-0">
                                             <span className="block text-xs font-semibold uppercase tracking-wider text-muted">{fact.name}</span>
                                             <span className="mt-0.5 block text-sm font-medium leading-5 text-ink">{fact.value}</span>

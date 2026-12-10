@@ -117,7 +117,7 @@ export default function DepartmentMenu({ categories = [], dealsUnder = 1000 }) {
                             href={`/category/${current.slug}`}
                             onClick={close}
                             data-tone={String((index % 6) + 1)}
-                            className="cat-tile hidden min-h-[15rem] lg:flex"
+                            className="cat-tile menu-tile hidden min-h-[15rem] lg:flex"
                         >
                             <span className="relative z-10 text-xs font-semibold uppercase tracking-[0.14em] opacity-80">Department</span>
                             <span className="relative z-10 mt-1 font-display text-2xl font-bold leading-tight">{current.name}</span>

@@ -694,7 +694,8 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 .bubble-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 600; color: var(--c-ink); }
 
 /* ---- Bright badge set: foil gold, gradients and a light sweep ---- */
-.badge { position: relative; overflow: hidden; isolation: isolate; }
+.badge { overflow: hidden; isolation: isolate; }
+.badge:where(:not(.absolute)) { position: relative; }
 .badge-dark { background: linear-gradient(135deg, #FFE9A6 0%, #F7C23C 42%, #E39A0B 100%); color: #3B2300; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), inset 0 0 0 1px rgb(146 84 0 / 0.25), 0 8px 16px -8px rgb(217 119 6 / 0.75); }
 .badge-dark svg { color: #7A4A00; }
 .badge-new { background: linear-gradient(135deg, #34D27B 0%, #15803D 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px -8px rgb(21 128 61 / 0.8); }
@@ -785,3 +786,7 @@ html[data-overlay-open="true"] body { overflow: hidden; }
     .product-card .photo-well { transition: background-size 320ms ease; background-size: 100% 100%, 100% 100%; background-position: center; background-repeat: no-repeat; }
     .product-card:hover .photo-well { background-size: 128% 128%, 100% 100%; }
 }
+
+/* Department tile inside the mega menu: the photo sits low and large, clear of the title. */
+.menu-tile { overflow: hidden; }
+.menu-tile .cat-tile-photo { top: auto; bottom: 0.75rem; right: 0.5rem; width: 64%; }
