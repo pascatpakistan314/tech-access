@@ -60,7 +60,7 @@ export default function Header({ name, categories = [], featured = null, dealsUn
                 <div className="hidden min-w-0 flex-1 md:block"><SearchForm /></div>
                 <div className="ml-auto flex shrink-0 items-center">
                     <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mr-1 hidden h-11 items-center gap-2.5 rounded-full pl-1 pr-3 text-left hover:bg-mint xl:inline-flex">
-                        <span className="icon-badge tile-mint inline-flex h-9 w-9 items-center justify-center rounded-thumb text-brandtext"><IconHeadset size={20} weight="duotone" /></span>
+                        <span className="icon-badge inline-flex h-9 w-9 items-center justify-center" data-hue="green"><IconHeadset size={19} weight="fill" /></span>
                         <span className="flex flex-col leading-tight">
                             <span className="text-[11px] text-muted">Not sure what fits?</span>
                             <span className="text-sm font-semibold text-ink">Ask on WhatsApp</span>

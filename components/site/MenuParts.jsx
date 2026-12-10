@@ -1,7 +1,7 @@
 import { formatMoney } from '@/lib/money'
 import Image from 'next/image'
 import Link from 'next/link'
-import { renderCategoryIcon } from './icons'
+import { categoryIcon, iconHue, renderCategoryIcon } from './icons'
 
 // "Home Safety & Security" -> "Home Safety": keeps the department row on one line.
 export function shortName(name = '') {
@@ -21,10 +21,11 @@ export function CategoryGlyph({ category, active = false, size = 40 }) {
     }
     return (
         <span
-            className={`inline-flex shrink-0 items-center justify-center rounded-thumb transition-colors ${active ? 'bg-brand text-white' : 'bg-white text-brandtext ring-1 ring-line'}`}
+            className={`icon-badge inline-flex shrink-0 items-center justify-center ${active ? 'ring-2 ring-brand ring-offset-2' : ''}`}
+            data-hue={iconHue(categoryIcon(category?.slug))}
             style={{ width: size, height: size }}
         >
-            {renderCategoryIcon(category?.slug, { size: Math.round(size * 0.55), weight: 'duotone' })}
+            {renderCategoryIcon(category?.slug, { size: Math.round(size * 0.52), weight: 'fill' })}
         </span>
     )
 }

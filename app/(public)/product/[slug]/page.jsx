@@ -246,7 +246,7 @@ export default async function ProductPage({ params }) {
                     <Reveal className="stagger mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {bullets.map((point) => (
                             <div key={point} className="flex items-start gap-3 rounded-card border border-line bg-white p-4 text-sm leading-6 text-ink">
-                                <span className="icon-badge tile-mint inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-thumb text-brandtext"><IconCheckCircle size={20} weight="duotone" aria-hidden="true" /></span>
+                                <span className="icon-badge inline-flex h-9 w-9 shrink-0 items-center justify-center" data-hue="green"><IconCheckCircle size={19} weight="fill" aria-hidden="true" /></span>
                                 <span>{point}</span>
                             </div>
                         ))}

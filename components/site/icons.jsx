@@ -121,22 +121,34 @@ export const IconFacebook = make(FacebookLogo, 'Facebook')
 export const IconInstagram = make(InstagramLogo, 'Instagram')
 export const IconYoutube = make(YoutubeLogo, 'Youtube')
 
-// Feature icon: duotone glyph on a soft mint tile. `tone` picks the tile colour.
-const TONES = {
-    mint: 'tile-mint text-brandtext',
-    navy: 'tile-navy text-accent',
-    white: 'tile-white text-brandtext',
-    plain: 'text-icon',
+// Feature icon: solid white glyph on a glossy gradient tile. The tile colour follows the
+// meaning of the icon (delivery green, money amber, returns blue, ...), so the same idea
+// always wears the same colour across the site. `hue` overrides the automatic choice.
+const HUES = {
+    Truck: 'green', WhatsApp: 'green', Bag: 'green', Cart: 'green', CheckCircle: 'green', Headset: 'green',
+    Money: 'amber', Clock: 'amber', Zap: 'amber', Tag: 'amber', Timer: 'amber', Lightbulb: 'amber', Star: 'amber',
+    Returns: 'blue', Phone: 'blue', Card: 'blue', DeviceMobile: 'blue', Car: 'blue', Search: 'blue',
+    Shield: 'violet', Checked: 'violet', Headphones: 'violet', Sparkle: 'violet', User: 'violet',
+    Mail: 'rose', MapPin: 'rose', Heart: 'rose', Heartbeat: 'rose', Fire: 'rose',
+    Fan: 'teal', Battery: 'teal', Wrench: 'teal', CookingPot: 'teal', Home: 'teal', Grid: 'teal',
 }
 
-export function IconBadge({ icon: Icon, size = 44, iconSize, tone = 'mint', className = '' }) {
-    const glyph = iconSize ? Math.round(iconSize * 1.15) : Math.round(size * 0.56)
+export function iconHue(Icon) {
+    const name = String(Icon?.displayName || '').replace(/^Icon/, '')
+    return HUES[name] || 'green'
+}
+
+// `tone` is kept for older call sites: "plain" renders the bare glyph, every other tone is a tile.
+export function IconBadge({ icon: Icon, size = 44, iconSize, tone = 'mint', hue, className = '' }) {
+    if (tone === 'plain') return <Icon size={iconSize || Math.round(size * 0.56)} weight="duotone" className={`text-icon ${className}`} />
+    const glyph = iconSize ? Math.round(iconSize * 1.05) : Math.round(size * 0.52)
     return (
         <span
-            className={`icon-badge inline-flex shrink-0 items-center justify-center rounded-thumb ${TONES[tone] || TONES.mint} ${className}`}
+            className={`icon-badge inline-flex shrink-0 items-center justify-center ${className}`}
+            data-hue={hue || iconHue(Icon)}
             style={{ width: size, height: size }}
         >
-            <Icon size={glyph} weight="duotone" />
+            <Icon size={glyph} weight="fill" />
         </span>
     )
 }
