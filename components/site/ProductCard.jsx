@@ -67,12 +67,12 @@ export default function ProductCard({ product, priority = false, headingLevel = 
             <div className="card-foot mt-auto flex items-end justify-between gap-2 px-1.5 pb-1 pt-2">
                 <div className="min-w-0">
                     {onSale && (
-                        <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
+                        <p className="flex items-center gap-1 whitespace-nowrap text-xs text-muted">
                             <span><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></span>
                             {percent > 0 && <span className="rounded-full bg-sale-soft px-1.5 py-px text-[11px] font-bold text-sale-ink">-{percent}%</span>}
                         </p>
                     )}
-                    <p data-product-price className="tabular whitespace-nowrap text-lg font-extrabold leading-6 tracking-tight text-ink sm:text-[22px] sm:leading-7">{formatMoney(product.price)}</p>
+                    <p data-product-price className="tabular whitespace-nowrap text-lg font-extrabold leading-6 tracking-tight text-ink sm:text-[19px] sm:leading-7 xl:text-[22px]">{formatMoney(product.price)}</p>
                 </div>
                 <AddToCart product={product} variant="card" />
             </div>
