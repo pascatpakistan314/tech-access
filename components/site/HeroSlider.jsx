@@ -105,7 +105,7 @@ export default function HeroSlider({ slides = [] }) {
                             {slide.word && <span className="hero-word" aria-hidden="true">{slide.word}</span>}
                             <div className="relative z-10 min-w-0">
                                 <span className="pill-accent hero-pill"><IconZap size={16} className="text-accent" /> {slide.pill}</span>
-                                <Heading className="mt-4 max-w-xl text-[1.85rem] font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.04]">
+                                <Heading className="mt-4 max-w-xl text-[1.85rem] font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.6rem] lg:leading-[1.06] xl:text-[2.85rem]">
                                     {slide.title} <span className="text-accent">{slide.accent}</span>
                                 </Heading>
                                 {slide.from > 0 && <p className="hero-from">Starting at <span className="tabular">{formatMoney(slide.from)}</span></p>}
@@ -114,6 +114,11 @@ export default function HeroSlider({ slides = [] }) {
                                     <Link href={slide.primary.href} className="btn btn-primary">{slide.primary.label} <IconArrowRight size={16} /></Link>
                                     {slide.secondary && <Link href={slide.secondary.href} className="btn btn-ghost-light">{slide.secondary.label}</Link>}
                                 </div>
+                                <ul className="hero-ticks">
+                                    <li>Cash on delivery</li>
+                                    <li>7-day returns</li>
+                                    <li>Checked before dispatch</li>
+                                </ul>
                             </div>
                             <Stage items={slide.items} priority={slideIndex === 0} animate lead className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[600px]" />
                         </div>

@@ -99,6 +99,7 @@ export default async function Home() {
             accent: "everyday life.",
             text: "For your phone, car and home, with cash on delivery across Pakistan.",
             primary: { href: "/shop", label: "Shop Now" },
+            secondary: { href: `/shop?max=${site.dealsUnder}`, label: `Under ${formatMoney(site.dealsUnder)}` },
             products: pick([/table fan/i, /bluetooth speaker/i, /mobile car holder/i, /tws earbuds/i]),
         },
         {
