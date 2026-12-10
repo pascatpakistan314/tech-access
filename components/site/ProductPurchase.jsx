@@ -64,9 +64,10 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
                 </div>
                 <WishlistButton id={product.id} name={product.name} />
             </div>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <div className="sm:flex-1"><AddToCart product={product} quantity={quantity} variant="buy" showPrice /></div>
-                <a href={message} target="_blank" rel="noopener noreferrer" className="btn btn-outline flex-1">
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                <AddToCart product={product} quantity={quantity} variant="buy" showPrice />
+                <AddToCart product={product} quantity={quantity} variant="now" />
+                <a href={message} target="_blank" rel="noopener noreferrer" className="btn btn-outline sm:col-span-2">
                     <IconWhatsApp size={20} /> Order on WhatsApp
                 </a>
             </div>
@@ -109,7 +110,10 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
             <p className="mt-3 flex items-start gap-2 text-xs text-body"><IconShield size={16} className="mt-0.5 shrink-0 text-brandtext" aria-hidden="true" /> <span>{site.warrantyLine}. <Link href="/warranty" className="text-brandtext underline">Warranty</Link> · <Link href="/returns" className="text-brandtext underline">Returns</Link></span></p>
             {showSticky && <div data-sticky-bar="true" className="fixed left-0 right-0 z-30 border-t border-line bg-white px-4 py-2 md:hidden" style={{ bottom: 'var(--nav-h)' }}>
                 <div className="flex items-center gap-2">
-                    <p className="shrink-0 text-sm font-semibold text-brandtext">{formatMoney(product.price)}</p>
+                    <p className="shrink-0 leading-tight">
+                        <span className="block text-sm font-bold text-ink tabular">{formatMoney(product.price)}</span>
+                        {product.mrp > product.price && <span className="block text-xs text-muted line-through"><span className="sr-only">Was </span>{formatMoney(product.mrp)}</span>}
+                    </p>
                     <div className="min-w-0 flex-1"><AddToCart product={product} quantity={quantity} variant="buy" /></div>
                     <a href={message} target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" className="btn-icon shrink-0 border border-brand text-brandtext">
                         <IconWhatsApp size={20} />

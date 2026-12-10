@@ -20,7 +20,7 @@ import { absoluteImage, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { IconArrowRight, IconCheck } from "@/components/site/icons";
 import TrustStrip from "@/components/site/TrustStrip";
 import Badge from "@/components/site/Badge";
-import { priceBadge, saleFacts, statusBadges } from "@/lib/badges";
+import { saleFacts, statusBadges } from "@/lib/badges";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -54,7 +54,8 @@ export default async function ProductPage({ params }) {
     }
     const site = getSite();
     const { onSale, saved, percent: savedPercent } = saleFacts(product);
-    const pageBadges = [priceBadge(product, site), ...statusBadges(product, site), product.inStock ? { key: "cod", label: "COD available", tone: "cod" } : null].filter(Boolean).slice(0, 4);
+    // The sale percentage sits on the photo and beside the price, so the badge row carries status facts only.
+    const pageBadges = [...statusBadges(product, site).slice(0, 2), product.inStock ? { key: "cod", label: "COD available", tone: "cod" } : null].filter(Boolean);
     const subtitle = subtitleFromShort(product.shortHtml);
     const bullets = featureBullets(product.shortHtml, product.descriptionHtml);
     const specs = specsFromProduct(product.attributes);
@@ -173,29 +174,34 @@ export default async function ProductPage({ params }) {
             <div className="grid items-start gap-8 lg:grid-cols-2">
                 <Gallery images={product.images} name={product.name} saleLabel={onSale && savedPercent > 0 ? `-${savedPercent}%` : ""} video={video} />
                 <div>
-                    <h1 className="text-2xl font-semibold leading-tight text-ink sm:text-4xl">{product.name}</h1>
                     {pageBadges.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mb-3 flex flex-wrap gap-1.5">
                             {pageBadges.map((badge) => <Badge key={badge.key} badge={badge} size="md" />)}
                         </div>
                     )}
-                    <div className="mt-2 flex flex-wrap items-center gap-3">
-                        <p data-product-price="true" className="text-3xl font-semibold text-brandtext sm:text-4xl">{formatMoney(product.price)}</p>
-                        <p className={`inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold ${product.inStock ? "bg-mint text-brandtext" : "bg-line text-muted"}`}>{product.inStock && <IconCheck size={14} aria-hidden="true" />}{product.inStock ? "In stock" : "Out of stock"}</p>
-                    </div>
-                    {subtitle && <p className="mt-2 line-clamp-2 text-sm text-muted md:line-clamp-none">{subtitle}</p>}
+                    <h1 className="text-2xl font-semibold leading-tight text-ink sm:text-4xl">{product.name}</h1>
                     {product.reviewCount > 0 ? (
                         <a href="#reviews" className="mt-1 inline-flex min-h-11 items-center"><Stars rating={product.averageRating} count={product.reviewCount} /></a>
                     ) : (
                         <a href="#reviews" className="mt-1 inline-flex min-h-11 items-center text-sm text-brandtext underline">Be the first to review</a>
                     )}
-                    {onSale && savedPercent > 0 && (
-                        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-                            <span className="text-muted line-through">{formatMoney(product.mrp)}</span>
-                            <span className="rounded-full bg-mint px-2 py-0.5 text-xs font-medium text-brandtext">Save {formatMoney(saved)} ({savedPercent}%)</span>
+                    <div className="price-panel mt-2">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <p data-product-price="true" className="tabular text-3xl font-bold tracking-tight text-ink sm:text-4xl">{formatMoney(product.price)}</p>
+                            {onSale && savedPercent > 0 && (
+                                <p className="flex items-center gap-2 text-sm">
+                                    <span className="text-muted line-through"><span className="sr-only">Was </span>{formatMoney(product.mrp)}</span>
+                                    <span className="rounded-full bg-sale-soft px-2.5 py-0.5 text-xs font-semibold text-sale-ink">Save {formatMoney(saved)} ({savedPercent}%)</span>
+                                </p>
+                            )}
+                        </div>
+                        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                            <span className={`inline-flex items-center gap-1 font-semibold ${product.inStock ? "text-brandtext" : "text-muted"}`}>{product.inStock && <IconCheck size={14} aria-hidden="true" />}{product.inStock ? "In stock, ready to ship" : "Out of stock"}</span>
+                            <span>Cash on delivery all over Pakistan</span>
                         </p>
-                    )}
-                    <ProductPurchase product={{ id: product.id, name: product.name, inStock: product.inStock, price: product.price }} url={absoluteUrl(`/product/${product.slug}`)} bullets={bullets} />
+                    </div>
+                    {subtitle && <p className="mt-3 line-clamp-2 text-sm text-body md:line-clamp-none">{subtitle}</p>}
+                    <ProductPurchase product={{ id: product.id, name: product.name, inStock: product.inStock, price: product.price, mrp: product.mrp }} url={absoluteUrl(`/product/${product.slug}`)} bullets={bullets} />
                 </div>
             </div>
             <ProductTabs tabs={tabs} />

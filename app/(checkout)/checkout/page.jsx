@@ -11,5 +11,5 @@ export async function generateMetadata() {
 
 export default async function CheckoutPage() {
     const catalog = await getCatalog();
-    return <CheckoutForm products={catalog.products.map((product) => ({ id: product.id, name: product.name, price: product.price, slug: product.slug, image: mediaSrc(product.images?.[0]) || "" }))} />;
+    return <CheckoutForm products={catalog.products.map((product) => ({ id: product.id, name: product.name, price: product.price, mrp: product.mrp, slug: product.slug, image: mediaSrc(product.images?.[0]) || "" }))} />;
 }

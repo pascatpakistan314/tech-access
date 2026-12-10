@@ -31,6 +31,10 @@ export default function CheckoutForm({ products }) {
     }).filter(Boolean), [cartItems, products])
     const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
     const quote = shippingQuote(city, subtotal)
+    const savings = lines.reduce((sum, line) => sum + Math.max(0, (Number(line.mrp) || 0) - line.price) * line.quantity, 0)
+    const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0)
+    // "Delivery in Multan" already names the city; other cities are added in brackets.
+    const deliveryLabel = quote.title.toLowerCase().includes(String(city).toLowerCase()) || city === 'Other' ? quote.title : `${quote.title} (${city})`
 
     const onSubmit = async (event) => {
         event.preventDefault()
@@ -118,8 +122,43 @@ export default function CheckoutForm({ products }) {
         )
     }
 
+    const summaryBody = (
+        <>
+            <ul className="mt-4 space-y-3">
+                {lines.map((line) => (
+                    <li key={line.id} className="flex items-center gap-3">
+                        <span className="relative mint-tile flex size-14 shrink-0 items-center justify-center p-1.5">
+                            {line.image ? <Image src={line.image} alt="" width={56} height={56} sizes="56px" className="h-full w-full object-contain" /> : null}
+                            <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-navy px-1 text-[11px] font-semibold text-white">{line.quantity}</span>
+                        </span>
+                        <span className="min-w-0 flex-1 text-ink">{line.name}</span>
+                        <span className="font-medium text-ink">{formatMoney(line.price * line.quantity)}</span>
+                    </li>
+                ))}
+            </ul>
+            <div className="mt-4 space-y-1.5 border-t border-line pt-4">
+                <p className="flex justify-between"><span>Subtotal</span><span className="text-ink">{formatMoney(subtotal)}</span></p>
+                <p className="flex justify-between"><span>{deliveryLabel}</span><span className="text-ink">{quote.fee === 0 ? 'Free' : formatMoney(quote.fee)}</span></p>
+            </div>
+            <p className="mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink"><span>Total</span><span>{formatMoney(subtotal + quote.fee)}</span></p>
+            {savings > 0 && <p className="mt-2 rounded-thumb bg-sale-soft px-3 py-2 text-xs font-semibold text-sale-ink">You save {formatMoney(savings)} on sale prices in this order.</p>}
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><IconCheckCircle size={16} className="text-brandtext" aria-hidden="true" /> Estimated delivery: {quote.days} after confirmation.</p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-muted"><IconShield size={16} className="text-brandtext" aria-hidden="true" /> {site.warrantyLine}.</p>
+        </>
+    )
+
     return (
         <div className="mx-auto grid max-w-5xl items-start gap-6 px-4 py-6 sm:px-6 md:grid-cols-[1.25fr_0.9fr] md:gap-8 md:py-10">
+            {/* Phones: what is being bought and the total, before the form (folds open on tap). */}
+            <details className="card group text-sm text-body md:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+                    <span className="font-semibold text-ink">Order summary <span className="font-normal text-muted">· {itemCount} {itemCount === 1 ? 'item' : 'items'}</span></span>
+                    <span className="flex items-center gap-2 font-semibold text-ink tabular">{formatMoney(subtotal + quote.fee)} <span className="text-xs font-medium text-brandtext underline group-open:hidden">Show</span><span className="hidden text-xs font-medium text-brandtext underline group-open:inline">Hide</span></span>
+                </summary>
+                <div className="border-t border-line px-5 pb-5">
+                    {summaryBody}
+                </div>
+            </details>
             <form onSubmit={onSubmit} noValidate className="card grid content-start gap-3 p-5 text-sm sm:p-7">
                 <h1 className="page-title">Checkout</h1>
                 <p className="-mt-1 text-sm text-muted">Delivery details. We confirm every order on WhatsApp or by phone before dispatch.</p>
@@ -159,27 +198,9 @@ export default function CheckoutForm({ products }) {
                 </ul>
                 <PaymentBadges className="mt-1" />
             </form>
-            <aside className="card h-fit p-5 text-sm text-body sm:p-6 md:sticky md:top-6" aria-labelledby="summary-title">
+            <aside className="card hidden h-fit p-5 text-sm text-body sm:p-6 md:sticky md:top-6 md:block" aria-labelledby="summary-title">
                 <h2 id="summary-title" className="text-xl font-semibold text-ink">Order summary</h2>
-                <ul className="mt-4 space-y-3">
-                    {lines.map((line) => (
-                        <li key={line.id} className="flex items-center gap-3">
-                            <span className="relative mint-tile flex size-14 shrink-0 items-center justify-center p-1.5">
-                                {line.image ? <Image src={line.image} alt="" width={56} height={56} sizes="56px" className="h-full w-full object-contain" /> : null}
-                                <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-navy px-1 text-[11px] font-semibold text-white">{line.quantity}</span>
-                            </span>
-                            <span className="min-w-0 flex-1 text-ink">{line.name}</span>
-                            <span className="font-medium text-ink">{formatMoney(line.price * line.quantity)}</span>
-                        </li>
-                    ))}
-                </ul>
-                <div className="mt-4 space-y-1.5 border-t border-line pt-4">
-                    <p className="flex justify-between"><span>Subtotal</span><span className="text-ink">{formatMoney(subtotal)}</span></p>
-                    <p className="flex justify-between"><span>{quote.title} ({city})</span><span className="text-ink">{quote.fee === 0 ? 'Free' : formatMoney(quote.fee)}</span></p>
-                </div>
-                <p className="mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink"><span>Total</span><span>{formatMoney(subtotal + quote.fee)}</span></p>
-                <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><IconCheckCircle size={16} className="text-brandtext" aria-hidden="true" /> Estimated delivery: {quote.days} after confirmation.</p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-muted"><IconShield size={16} className="text-brandtext" aria-hidden="true" /> {site.warrantyLine}.</p>
+                {summaryBody}
                 <Link href="/cart" className="mt-3 inline-flex min-h-11 items-center text-sm text-brandtext underline">Edit cart</Link>
             </aside>
         </div>

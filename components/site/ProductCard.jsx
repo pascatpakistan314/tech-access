@@ -15,6 +15,9 @@ export default function ProductCard({ product, priority = false, headingLevel = 
     const site = getSite()
     const image = product.images?.[0]
     const src = mediaSrc(image)
+    // A second real photo, shown on hover on devices with a mouse (as on premium stores); none on touch screens.
+    const second = product.images?.[1]
+    const altSrc = mediaSrc(second)
     const { onSale } = saleFacts(product)
     const badges = cardBadges(product, site)
     const category = typeof product.categoryName === 'string' ? product.categoryName : ''
@@ -29,7 +32,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
                 </div>
             )}
             <Link href={`/product/${product.slug}`} className="flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                <div className="photo-well flex aspect-square w-full items-center justify-center overflow-hidden">
+                <div className={`photo-well relative flex aspect-square w-full items-center justify-center overflow-hidden${altSrc && altSrc !== src ? ' has-alt' : ''}`}>
                     {src ? (
                         <Image
                             src={src}
@@ -42,6 +45,17 @@ export default function ProductCard({ product, priority = false, headingLevel = 
                         />
                     ) : (
                         <p className="px-4 text-center text-sm text-muted">Photo coming soon</p>
+                    )}
+                    {src && altSrc && altSrc !== src && (
+                        <Image
+                            src={altSrc}
+                            alt=""
+                            width={400}
+                            height={400}
+                            loading="lazy"
+                            className="product-photo-alt absolute inset-0 m-auto h-[86%] w-[86%] object-contain drop-shadow-[0_14px_16px_rgba(11,27,43,0.18)]"
+                            sizes="240px"
+                        />
                     )}
                 </div>
                 <div className="flex flex-1 flex-col px-1.5 pt-3">

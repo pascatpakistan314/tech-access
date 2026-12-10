@@ -32,6 +32,8 @@ export default function CartScreen({ products }) {
         return product ? { ...product, quantity } : null
     }).filter(Boolean)
     const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
+    // Real savings against the regular price, only where WooCommerce has a sale price.
+    const savings = lines.reduce((sum, line) => sum + Math.max(0, (Number(line.mrp) || 0) - line.price) * line.quantity, 0)
     const remaining = Math.max(0, site.shipping.freeOver - total)
     const addons = pickAddons(products, lines.map((line) => line.id), { limit: 4, maxPrice: 1000 })
 
@@ -93,7 +95,14 @@ export default function CartScreen({ products }) {
                 ))}
             </ul>
             <div data-sticky-bar="true" className="fixed left-0 right-0 z-30 border-t border-line bg-white p-3 md:hidden" style={{ bottom: 'var(--nav-h)' }}>
-                <a href="/checkout" className="btn btn-primary w-full">Checkout · {formatMoney(total)}</a>
+                <div className="flex items-center gap-3">
+                    <p className="shrink-0 leading-tight">
+                        <span className="block text-xs text-muted">Subtotal</span>
+                        <span className="block text-base font-bold text-ink tabular">{formatMoney(total)}</span>
+                        {savings > 0 && <span className="block text-xs font-semibold text-sale-ink">You save {formatMoney(savings)}</span>}
+                    </p>
+                    <a href="/checkout" className="btn btn-primary min-w-0 flex-1">Checkout</a>
+                </div>
             </div>
             <div className="mt-8 hidden items-start gap-8 md:flex lg:flex-row">
                 <table className="w-full text-sm text-body">
@@ -132,10 +141,10 @@ export default function CartScreen({ products }) {
                         ))}
                     </tbody>
                 </table>
-                <OrderSummary totalPrice={total} items={lines} />
+                <OrderSummary totalPrice={total} items={lines} savings={savings} />
             </div>
             <div className="mt-6 md:hidden">
-                <OrderSummary totalPrice={total} items={lines} />
+                <OrderSummary totalPrice={total} items={lines} savings={savings} />
             </div>
             {addons.length > 0 && (
                 <section className="mt-10" aria-labelledby="addons-title">

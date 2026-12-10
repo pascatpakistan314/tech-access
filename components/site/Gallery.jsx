@@ -42,7 +42,8 @@ export default function Gallery({ images = [], name, saleLabel = '', video = '' 
 
     return (
         <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="flex gap-2 overflow-x-auto sm:flex-col">
+            {/* Phones: the photo comes first and the thumbnails sit under it. From sm up they run down the left. */}
+            <div className="order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:pb-0">
                 {slides.map((slide, index) => (
                     <button key={`${imageSrc(slide) || slide.src}-${index}`} type="button" onClick={() => setActive(index)} aria-label={slide.video ? `Play video of ${name}` : `Show photo ${index + 1} of ${name}`} className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-card bg-mint p-1 ring-2 ${index === active ? 'ring-brand' : 'ring-transparent'}`}>
                         {slide.video ? (
@@ -53,7 +54,7 @@ export default function Gallery({ images = [], name, saleLabel = '', video = '' 
                     </button>
                 ))}
             </div>
-            <div className="relative flex h-64 w-full flex-1 items-center justify-center rounded-card border border-line bg-white p-3 sm:h-80 md:h-[28rem] md:p-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="relative order-1 flex aspect-square max-h-[26rem] w-full flex-1 items-center justify-center rounded-card border border-line bg-white p-3 sm:order-2 sm:aspect-auto sm:h-80 sm:max-h-none md:h-[28rem] md:p-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
                 {saleLabel && <span className="badge badge-sale badge-md absolute left-4 top-4">{saleLabel}</span>}
                 {current.video ? (
                     <a href={current.src} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Play video</a>
@@ -64,6 +65,7 @@ export default function Gallery({ images = [], name, saleLabel = '', video = '' 
                 )}
                 {count > 1 && (
                     <>
+                        <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/70 px-2.5 py-0.5 text-xs font-medium text-white tabular sm:hidden" aria-hidden="true">{Math.min(active, count - 1) + 1} / {count}</span>
                         <button type="button" aria-label="Previous image" className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brandtext shadow sm:hidden" onClick={() => go(-1)}><IconCaretLeft size={20} /></button>
                         <button type="button" aria-label="Next image" className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brandtext shadow sm:hidden" onClick={() => go(1)}><IconCaretRight size={20} /></button>
                     </>

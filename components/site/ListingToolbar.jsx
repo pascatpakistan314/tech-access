@@ -6,8 +6,9 @@ export default function ListingToolbar({ values, total, start, end, hasQuery, ha
     return (
         <div id="listing-controls" className="relative z-20 mb-4 flex flex-col gap-3 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
             <p>Showing {start}–{end} of {total} products</p>
-            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                <label className="flex min-h-11 min-w-0 items-center gap-2">Sort by
+            {/* One row on phones too: sort takes the room, the page size stays compact. */}
+            <div className="flex min-w-0 flex-row items-center gap-2 sm:flex-wrap">
+                <label className="flex min-h-11 min-w-0 flex-1 items-center gap-2 sm:flex-none"><span className="shrink-0">Sort<span className="max-sm:sr-only"> by</span></span>
                     <select name="sort" defaultValue={values.sort || (hasQuery ? '' : 'best')} onChange={submit} className={select}>
                         {hasQuery && <option value="">Relevance</option>}
                         <option value="best">Best selling</option>
@@ -17,8 +18,8 @@ export default function ListingToolbar({ values, total, start, end, hasQuery, ha
                         {hasReviews && <option value="rating">Top rated</option>}
                     </select>
                 </label>
-                <label className="flex min-h-11 min-w-0 items-center gap-2">Show
-                    <select name="show" defaultValue={values.show || '16'} onChange={submit} className={select}>
+                <label className="flex min-h-11 shrink-0 items-center gap-2"><span className="max-sm:sr-only">Show</span>
+                    <select name="show" defaultValue={values.show || '16'} onChange={submit} className="field !w-auto px-3 text-sm">
                         <option value="16">16</option>
                         <option value="24">24</option>
                         <option value="32">32</option>

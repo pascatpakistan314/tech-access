@@ -25,6 +25,8 @@
     --c-surface: #F6F7F9;
     --c-lime: #A3E635;
     --c-sale: #DC2626;
+    --c-sale-soft: #FEF2F2;
+    --c-sale-ink: #B91C1C;
     --c-amber: #FEF3C7;
     --c-amber-ink: #92400E;
     /* category tiles: six colours, each with its own text colour (all pass WCAG AA for large text) */
@@ -63,6 +65,8 @@
     --color-surface: var(--c-surface);
     --color-lime: var(--c-lime);
     --color-sale: var(--c-sale);
+    --color-sale-soft: var(--c-sale-soft);
+    --color-sale-ink: var(--c-sale-ink);
     --color-amber: var(--c-amber);
     --color-amber-ink: var(--c-amber-ink);
     --font-display: var(--font-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -565,3 +569,16 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 .badge-warranty { background: #DBEAFE; color: #1E40AF; }
 .badge-out { background: #F1F5F9; color: #475569; box-shadow: inset 0 0 0 1px #CBD5E1; }
 .badge-cod { background: #fff; color: var(--c-brandtext); box-shadow: inset 0 0 0 1px var(--c-brand); }
+
+/* Product page price block: price, was-price and saving read as one unit, between two hairlines. */
+.price-panel { padding: 14px 0; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+
+/* Second product photo on hover, mouse devices only. Touch screens keep the first photo. */
+.product-photo-alt { opacity: 0; transition: opacity 260ms ease; }
+@media (hover: none) { .product-photo-alt { display: none; } }
+@media (hover: hover) {
+    .product-card:hover .has-alt .product-photo { opacity: 0; }
+    .product-card:hover .has-alt .product-photo-alt { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .product-photo-alt { transition: none; } }
+@media (hover: hover) { .has-alt .product-photo { transition: opacity 260ms ease, transform 220ms ease; } }

@@ -7,7 +7,7 @@ import PaymentBadges from '@/components/site/PaymentBadges';
 import { useState } from 'react'
 import toast from 'react-hot-toast';
 
-const OrderSummary = ({ totalPrice, items }) => {
+const OrderSummary = ({ totalPrice, items, savings = 0 }) => {
     const site = getSite();
     const [city, setCity] = useState(site.shipping.city);
     const [couponCodeInput, setCouponCodeInput] = useState('');
@@ -48,6 +48,7 @@ const OrderSummary = ({ totalPrice, items }) => {
                 <p className='flex justify-between'><span className='text-muted'>Delivery ({city})</span><span className='font-medium text-ink'>{quote.fee === 0 ? 'Free' : formatMoney(quote.fee)}</span></p>
             </div>
             <p className='mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink'><span>Total</span><span>{formatMoney(grandTotal)}</span></p>
+            {savings > 0 && <p className='mt-2 rounded-thumb bg-sale-soft px-3 py-2 text-xs font-semibold text-sale-ink'>You save {formatMoney(savings)} on sale prices in this order.</p>}
             <p className="mt-3 text-xs text-muted">{remaining === 0 ? 'This order qualifies for free delivery.' : `Add ${formatMoney(remaining)} more for free delivery.`}</p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="Progress toward free delivery" aria-valuemin={0} aria-valuemax={site.shipping.freeOver} aria-valuenow={Math.min(merchandise, site.shipping.freeOver)}>
                 <div className="h-full rounded-full bg-brand" style={{ width: `${progress}%` }} />

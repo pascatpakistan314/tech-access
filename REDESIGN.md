@@ -28,5 +28,30 @@ Prepared by Pascat Graphics & Marketing Company.
 
 ## Before launch
 
-- No product currently has a sale price in WooCommerce, so no discount badges show. Add sale prices in WooCommerce and the badges appear automatically.
+- All 53 products now carry a 10% sale price in WooCommerce, so the discount badges and "was" prices show across the store.
 - Products without a photo show "Photo coming soon" (in the catalogue copy used for testing: Ring Light and LED Desk Lamp). Check them in WooCommerce.
+
+## Round 2: premium upgrades after the live audit (December 2026)
+
+Audited the live store on phone and desktop, then compared it with Pakistani tech stores (Login, Powerhouse Express) for patterns that make a store feel premium.
+
+| Area | Change |
+| --- | --- |
+| Product page, price | Price, struck-through regular price and "Save Rs X (10%)" now sit together in one price panel under the title, with stock and cash-on-delivery on the line below. Before, the saving was separated from the price by the description and the review link. |
+| Product page, badges | The badge row now shows status facts only (for example New, Bestseller, COD available). The sale percentage stays on the photo and in the price panel, so "-10%" no longer appears twice. |
+| Product page, photos | On phones the photo comes first and the thumbnails sit under it, with a "1 / 2" counter on the photo. Desktop keeps the thumbnails on the left. |
+| Product page, buying | New "Buy now" button beside Add to Cart: it puts the chosen quantity in the cart and opens checkout. Order on WhatsApp stays, full width, under both. The sticky phone bar also shows the regular price struck through. |
+| Product cards | On computers with a mouse, hovering a card shows the product's second real photo. Phones keep the first photo. |
+| Category and search pages | On phones, Sort and page size sit on one row instead of two full-width boxes. |
+| Cart | The sticky phone bar now reads "Subtotal Rs X · You save Rs Y" with a Checkout button, instead of a total that left out delivery. The order summary shows the real saving on sale prices. |
+| Checkout | On phones an "Order summary · Rs total" bar opens above the form, so shoppers see what they are paying for before typing. Fixed the delivery line that read "Delivery in Multan (Multan)". The summary shows the saving on sale prices. |
+| Photos | The Mobile & Computer category cover and the desk kit now use the Foldable Laptop Stand. The Adjustable Laptop Stand photo in WooCommerce is grainy; replace it when a better photo is available. |
+
+### Checks run
+
+- `next build --webpack`: passes. `eslint`: no problems.
+- W3C Nu HTML Checker on the home, product, category, search, shop, cart and checkout pages: 0 errors, 0 warnings.
+- Browser tests: 10 of 10 pass, including Buy now going straight to checkout. No page errors.
+- `npm test`: 20 of 21; the one that fails needs network access to the live store.
+
+Prepared by Pascat Graphics & Marketing Company

@@ -43,7 +43,7 @@ const SPOTLIGHTS = [
     { pattern: /dash cam/i, kicker: "Car Accessories", title: "Smart gear for every", accent: "drive.", text: "Dash cams, holders and chargers for the car. Cash on delivery across Pakistan." },
 ];
 
-const DESK_KIT = [/adjustable laptop stand/i, /mouse pad/i, /cable organiser/i];
+const DESK_KIT = [/foldable laptop stand/i, /mouse pad/i, /cable organiser/i];
 
 function SectionHead({ eyebrow, title, href, linkLabel = "View all", note }) {
     return (

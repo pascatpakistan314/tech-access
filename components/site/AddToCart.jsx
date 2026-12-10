@@ -3,12 +3,14 @@
 import { openCartDrawer, setLineQuantity } from '@/lib/features/cart/cartSlice'
 import { IconCart } from './icons'
 import { formatMoney } from '@/lib/money'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-hot-toast'
 
 export default function AddToCart({ product, quantity: controlledQuantity, hideQuantity = false, sticky = false, variant = 'default', showPrice = false }) {
     const dispatch = useDispatch()
+    const router = useRouter()
     const quantityInCart = useSelector((state) => state.cart.cartItems[product.id] || 0)
     const [ownQuantity, setQuantity] = useState(1)
     const quantity = controlledQuantity || ownQuantity
@@ -29,6 +31,25 @@ export default function AddToCart({ product, quantity: controlledQuantity, hideQ
         }
         // 2.1 / 2.2: open the slide-out cart instead of a toast over the top bar.
         dispatch(openCartDrawer())
+    }
+
+    // Buy now: put the chosen quantity in the cart (never more than was asked for) and go straight to checkout.
+    const buyNow = () => {
+        if (!product.inStock) {
+            toast.error('This product is out of stock.')
+            return
+        }
+        const target = Math.min(99, Math.max(quantityInCart, quantity))
+        if (target !== quantityInCart) dispatch(setLineQuantity({ productId: product.id, quantity: target }))
+        router.push('/checkout')
+    }
+
+    if (variant === 'now') {
+        return (
+            <button type="button" onClick={buyNow} disabled={!product.inStock} className="btn btn-dark w-full">
+                {product.inStock ? 'Buy now' : 'Out of stock'}
+            </button>
+        )
     }
 
     if (variant === 'buy') {
