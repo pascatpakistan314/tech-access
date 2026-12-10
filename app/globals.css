@@ -743,3 +743,34 @@ html[data-overlay-open="true"] body { overflow: hidden; }
     .card-wish { right: 0.5rem; top: 0.5rem; }
     .card-wish > button { width: 2rem; height: 2rem; }
 }
+
+/* ---- Restored card, tab and price styles ---- */
+/* Product page price block: price, was-price and saving read as one unit, between two hairlines. */
+.price-panel { padding: 14px 0; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+
+/* Second product photo on hover, mouse devices only. Touch screens keep the first photo. */
+.product-photo-alt { opacity: 0; transition: opacity 260ms ease; }
+@media (hover: none) { .product-photo-alt { display: none; } }
+@media (hover: hover) {
+    .product-card:hover .has-alt .product-photo { opacity: 0; }
+    .product-card:hover .has-alt .product-photo-alt { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .product-photo-alt { transition: none; } }
+@media (hover: hover) { .has-alt .product-photo { transition: opacity 260ms ease, transform 220ms ease; } }
+
+/* Department pill tabs on the home page. */
+.tab-rail { scrollbar-width: none; }
+.tab-rail::-webkit-scrollbar { display: none; }
+.tab-pill { flex: none; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--c-line); background: #fff; color: var(--c-ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.tab-pill:hover { border-color: var(--c-brand); }
+.tab-pill.is-active { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
+.tab-pill:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; }
+
+/* Premium card finish: softer edge, deeper lift, light sweep across the photo well on hover. */
+.product-card { border-color: #EAEFF4; box-shadow: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 24px -18px rgb(11 27 43 / 0.25); }
+.photo-well { position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-card:hover { border-color: rgb(21 128 61 / 0.35); box-shadow: 0 0 0 1px rgb(34 197 94 / 0.25), 0 2px 4px rgb(11 27 43 / 0.05), 0 24px 40px -22px rgb(11 27 43 / 0.38), 0 22px 36px -24px rgb(21 128 61 / 0.5); }
+    .photo-well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform 700ms ease; pointer-events: none; }
+    .product-card:hover .photo-well::after { transform: translateX(120%); }
+}
