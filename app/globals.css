@@ -475,6 +475,32 @@
 .hero-from { margin-top: 0.75rem; font-size: 1rem; font-weight: 600; color: #fff; }
 .hero-from .tabular { margin-left: 0.25rem; font-size: 1.5rem; font-weight: 800; color: var(--c-accent); }
 
+/* Hero: outlined watermark word behind the product, numbered counter with progress line */
+.hero-word {
+    position: absolute; right: -0.04em; top: 72%; z-index: 0; translate: 0 -58%;
+    font-size: clamp(5.5rem, 19vw, 13rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+    color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.13);
+    white-space: nowrap; pointer-events: none; user-select: none;
+}
+.hero-slide > .stage { z-index: 1; }
+.hero-counter {
+    position: absolute; left: 1.25rem; bottom: 0.5rem; z-index: 20;
+    display: flex; align-items: center; gap: 0.25rem;
+}
+.hero-count {
+    display: inline-flex; align-items: center; gap: 0.625rem;
+    min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.5rem; justify-content: center;
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em;
+    color: rgb(255 255 255 / 0.72); border-radius: 0.5rem;
+}
+.hero-count:hover { color: #fff; }
+.hero-count[aria-current="true"] { color: var(--c-accent); }
+.hero-progress { position: relative; width: 4.5rem; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.25); overflow: hidden; }
+.hero-progress-fill { position: absolute; inset: 0; background: var(--c-accent); transform-origin: left center; }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (min-width: 640px) { .hero-counter { left: 2.25rem; bottom: 1rem; } }
+@media (min-width: 768px) { .hero-word { top: 50%; right: auto; left: 44%; font-size: clamp(7rem, 13vw, 12rem); } }
+
 /* Slide change: fade + slide, stage scales in slightly */
 .hero-slide { transition: opacity 600ms ease; }
 .hero-slide[data-active="false"] { opacity: 0; pointer-events: none; }
@@ -527,6 +553,7 @@
     .stage-animated .stage-float-3 { animation-duration: 5.4s; animation-delay: -0.6s; }
     .stage-animated .stage-shadow { animation: hero-shadow 5s ease-in-out infinite; }
     .hero-pill { animation: hero-pill-float 4.6s ease-in-out infinite; }
+    .hero-progress-fill { animation: hero-progress 6s linear forwards; }
 }
 @media (prefers-reduced-motion: reduce) {
     .hero-slide, .hero-slide > *, .hero-bg { transition: none; }

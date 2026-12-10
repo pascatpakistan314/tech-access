@@ -1,5 +1,6 @@
 import { getSite } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
+import { IconBadge, IconChecked, IconMoney, IconTruck } from "@/components/site/icons";
 
 export const revalidate = 300;
 export async function generateMetadata() {
@@ -19,9 +20,18 @@ export default function AboutPage() {
             </div>
             <h2 className="mt-8 text-xl font-semibold text-ink">How an order works</h2>
             <ol className="mt-3 grid gap-4 md:grid-cols-3">
-                <li className="card p-5"><p className="text-sm font-semibold text-brandtext">1. We confirm</p><p className="mt-1 text-sm leading-6 text-body">We confirm every order on WhatsApp or by phone before it ships.</p></li>
-                <li className="card p-5"><p className="text-sm font-semibold text-brandtext">2. We pack in {site.address.city}</p><p className="mt-1 text-sm leading-6 text-body">{site.shipping.city}: {site.shipping.multanDays}. Other cities: {site.shipping.otherDays}.</p></li>
-                <li className="card p-5"><p className="text-sm font-semibold text-brandtext">3. You pay on delivery</p><p className="mt-1 text-sm leading-6 text-body">Cash on delivery nationwide, with {site.returns.windowDays}-day returns for defective, damaged or wrong items.</p></li>
+                {[
+                    { Icon: IconChecked, title: "We confirm", text: "We confirm every order on WhatsApp or by phone before it ships." },
+                    { Icon: IconTruck, title: `We pack in ${site.address.city}`, text: `${site.shipping.city}: ${site.shipping.multanDays}. Other cities: ${site.shipping.otherDays}.` },
+                    { Icon: IconMoney, title: "You pay on delivery", text: `Cash on delivery nationwide, with ${site.returns.windowDays}-day returns for defective, damaged or wrong items.` },
+                ].map((step, index) => (
+                    <li key={step.title} className="step-card">
+                        <span className="step-num" aria-hidden="true">{index + 1}</span>
+                        <IconBadge icon={step.Icon} size={48} iconSize={24} />
+                        <h3 className="mt-4 text-lg font-bold text-ink">{step.title}</h3>
+                        <p className="mt-1.5 text-sm leading-6 text-body">{step.text}</p>
+                    </li>
+                ))}
             </ol>
         </article>
     );

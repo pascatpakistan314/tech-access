@@ -1,6 +1,7 @@
 import { getSite } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
+import { IconBadge, IconClock, IconMail, IconMapPin, IconPhone, IconWhatsApp } from "@/components/site/icons";
 
 export const revalidate = 300;
 export async function generateMetadata() {
@@ -15,15 +16,28 @@ export default function ContactPage() {
     return (
         <article className="page">
             <h1 className="page-title">Contact</h1>
-            <div className="card mt-6 p-6 text-sm leading-7 text-body">
-            <p>{site.hours}.</p>
-            <ul className="mt-3 space-y-2 text-ink">
-                <li><a className="text-brandtext underline" href={site.whatsappUrl}>WhatsApp {site.phoneDisplay}</a></li>
-                <li><a className="underline" href={`tel:${site.phoneDisplay.replace(/\s/g, '')}`}>{site.phoneDisplay}</a></li>
-                <li><a className="underline" href={`mailto:${site.email}`}>{site.email}</a></li>
-                <li>{site.address.line} · <a className="text-brandtext underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.line)}`} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></li>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                <li className="card flex items-center gap-4 p-5">
+                    <IconBadge icon={IconWhatsApp} size={48} iconSize={24} />
+                    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">WhatsApp</p><a className="text-base font-semibold text-brandtext underline" href={site.whatsappUrl}>{site.phoneDisplay}</a></div>
+                </li>
+                <li className="card flex items-center gap-4 p-5">
+                    <IconBadge icon={IconPhone} size={48} iconSize={24} />
+                    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Call</p><a className="text-base font-semibold text-ink underline" href={`tel:${site.phoneDisplay.replace(/\s/g, '')}`}>{site.phoneDisplay}</a></div>
+                </li>
+                <li className="card flex items-center gap-4 p-5">
+                    <IconBadge icon={IconMail} size={48} iconSize={24} />
+                    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Email</p><a className="break-all text-base font-semibold text-ink underline" href={`mailto:${site.email}`}>{site.email}</a></div>
+                </li>
+                <li className="card flex items-center gap-4 p-5">
+                    <IconBadge icon={IconClock} size={48} iconSize={24} />
+                    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Hours</p><p className="text-base font-semibold text-ink">{site.hours}</p></div>
+                </li>
+                <li className="card flex items-center gap-4 p-5 sm:col-span-2">
+                    <IconBadge icon={IconMapPin} size={48} iconSize={24} />
+                    <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Store</p><p className="text-base font-semibold text-ink">{site.address.line}</p><a className="text-sm font-medium text-brandtext underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.line)}`} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
+                </li>
             </ul>
-            </div>
             <form action={mailto} method="post" encType="text/plain" className="card mt-6 grid gap-3 p-6 text-sm">
                 <h2 className="text-xl font-semibold text-ink">Send a message</h2>
                 <label htmlFor="contact-name" className="field-label">Name</label>

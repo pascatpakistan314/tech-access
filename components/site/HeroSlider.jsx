@@ -14,7 +14,18 @@ const SPOTS = [
     { left: '50%', top: '68%', width: '19%', height: '25%', z: 5 },
 ]
 
-export function Stage({ items = [], priority = false, className = '', animate = false }) {
+// Hero layout: one lead product fills the stage, the others sit small at its feet.
+const HERO_SPOTS = [
+    { left: '13%', top: '0%', width: '74%', height: '92%', z: 3 },
+    { left: '0%', top: '56%', width: '26%', height: '36%', z: 4 },
+    { left: '74%', top: '54%', width: '26%', height: '36%', z: 4 },
+    { left: '56%', top: '74%', width: '18%', height: '22%', z: 5 },
+]
+
+const pad = (value) => String(value).padStart(2, '0')
+
+export function Stage({ items = [], priority = false, className = '', animate = false, lead = false }) {
+    const spots = lead ? HERO_SPOTS : SPOTS
     return (
         <div className={`stage ${className}${animate ? ' stage-animated' : ''}`} aria-hidden="true">
             <span className="stage-glow" />
@@ -22,11 +33,11 @@ export function Stage({ items = [], priority = false, className = '', animate = 
             <span className="stage-podium" />
             <span className="stage-shadow" />
             {items.slice(0, 4).map((item, index) => {
-                const spot = SPOTS[index]
+                const spot = spots[index]
                 return (
                     <span key={item.src} className="stage-item" style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height, zIndex: spot.z }}>
                         <span className={`stage-float flex h-full w-full items-end justify-center stage-float-${index}`}>
-                        <Image src={item.src} alt="" width={420} height={420} priority={priority && index === 0} sizes="(max-width: 768px) 40vw, 220px" className="max-h-full w-auto object-contain" />
+                        <Image src={item.src} alt="" width={420} height={420} priority={priority && index === 0} sizes={lead && index === 0 ? '(max-width: 768px) 70vw, 420px' : '(max-width: 768px) 40vw, 220px'} className="max-h-full w-auto object-contain" />
                         </span>
                     </span>
                 )
@@ -89,8 +100,9 @@ export default function HeroSlider({ slides = [] }) {
                             role="group"
                             aria-roledescription="slide"
                             aria-label={`${slideIndex + 1} of ${count}`}
-                            className="hero-slide grid items-center gap-4 px-5 pb-12 pt-6 [grid-area:1/1] sm:px-10 md:min-h-[460px] md:grid-cols-[1fr_1.1fr] md:gap-2 md:py-10"
+                            className="hero-slide grid items-center gap-4 px-5 pb-16 pt-6 [grid-area:1/1] sm:px-10 md:min-h-[480px] md:grid-cols-[0.9fr_1.1fr] md:gap-2 md:pb-16 md:pt-10"
                         >
+                            {slide.word && <span className="hero-word" aria-hidden="true">{slide.word}</span>}
                             <div className="relative z-10 min-w-0">
                                 <span className="pill-accent hero-pill"><IconZap size={16} className="text-accent" /> {slide.pill}</span>
                                 <Heading className="mt-4 max-w-xl text-[1.85rem] font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.04]">
@@ -103,25 +115,29 @@ export default function HeroSlider({ slides = [] }) {
                                     {slide.secondary && <Link href={slide.secondary.href} className="btn btn-ghost-light">{slide.secondary.label}</Link>}
                                 </div>
                             </div>
-                            <Stage items={slide.items} priority={slideIndex === 0} animate className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[560px]" />
+                            <Stage items={slide.items} priority={slideIndex === 0} animate lead className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[600px]" />
                         </div>
                     )
                 })}
             </div>
             {count > 1 && (
-                <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1">
-                    {slides.map((slide, slideIndex) => (
-                        <button
-                            key={slide.id}
-                            type="button"
-                            aria-label={`Show slide ${slideIndex + 1}`}
-                            aria-current={slideIndex === index ? 'true' : undefined}
-                            onClick={() => setIndex(slideIndex)}
-                            className="inline-flex h-11 w-8 items-center justify-center"
-                        >
-                            <span className={`block h-2 rounded-full transition-all ${slideIndex === index ? 'w-6 bg-accent' : 'w-2 bg-white/60'}`} />
-                        </button>
-                    ))}
+                <div className="hero-counter">
+                    {slides.map((slide, slideIndex) => {
+                        const active = slideIndex === index
+                        return (
+                            <button
+                                key={slide.id}
+                                type="button"
+                                aria-label={`Show slide ${slideIndex + 1} of ${count}`}
+                                aria-current={active ? 'true' : undefined}
+                                onClick={() => setIndex(slideIndex)}
+                                className="hero-count"
+                            >
+                                <span className="tabular">{pad(slideIndex + 1)}</span>
+                                {active && <span className="hero-progress"><span key={index} className="hero-progress-fill" /></span>}
+                            </button>
+                        )
+                    })}
                 </div>
             )}
         </div>

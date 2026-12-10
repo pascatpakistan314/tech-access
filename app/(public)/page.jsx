@@ -10,7 +10,7 @@ import { getCatalog, getRecentReviews } from "@/lib/catalog";
 import { coverProduct } from "@/lib/category-covers";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { formatMoney } from "@/lib/money";
-import { IconArrowRight, IconBag, IconChecked, IconClock, IconMoney, IconTag, IconTruck, IconWhatsApp, IconZap } from "@/components/site/icons";
+import { IconArrowRight, IconBag, IconChecked, IconClock, IconMoney, IconTag, IconTruck, IconWhatsApp, IconZap, IconBadge } from "@/components/site/icons";
 import Image from "next/image";
 import Link from "next/link";
 import TabRail from "@/components/site/TabRail";
@@ -93,8 +93,10 @@ export default async function Home() {
             id: "everyday",
             pill: "Smart Tech Accessories",
             bg: "linear-gradient(135deg, #0B1B2B 0%, #0A2A22 100%)",
-            title: "Accessories for your phone, car, home and",
-            accent: "everyday.",
+            word: "TECH",
+            title: "Smart accessories for",
+            accent: "everyday life.",
+            text: "For your phone, car and home, with cash on delivery across Pakistan.",
             primary: { href: "/shop", label: "Shop Now" },
             products: pick([/table fan/i, /bluetooth speaker/i, /mobile car holder/i, /tws earbuds/i]),
         },
@@ -102,6 +104,7 @@ export default async function Home() {
             id: "power",
             pill: "Power & Charging",
             bg: "linear-gradient(135deg, #0F4C3A 0%, #0B1B2B 80%)",
+            word: "POWER",
             title: "Stay charged at home and on the",
             accent: "go.",
             text: "Power banks, fast chargers and wireless charging, with cash on delivery.",
@@ -112,6 +115,7 @@ export default async function Home() {
             id: "car",
             pill: "Car Accessories",
             bg: "linear-gradient(135deg, #1E1B4B 0%, #0B1B2B 80%)",
+            word: "DRIVE",
             title: "Smart gadgets for every",
             accent: "drive.",
             text: "Dash cams, tyre inflators, holders and FM transmitters.",
@@ -358,7 +362,7 @@ export default async function Home() {
                         </div>
                         <div className="relative flex flex-col items-center md:block">
                             <Stage items={pick([/fast charger/i, /mouse pad/i, /cable organiser/i, /bike phone holder/i]).filter((product) => product.price <= site.dealsUnder).map(cut)} animate className="mx-auto aspect-[1.6] w-full max-w-[460px]" />
-                            <span className="order-first mb-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white md:absolute md:right-4 md:top-0 md:mb-0"><IconTruck size={16} /> Free delivery over {formatMoney(site.shipping.freeOver)}</span>
+                            <span className="badge badge-new badge-md order-first mb-1 w-fit md:absolute md:right-4 md:top-0 md:mb-0"><IconTruck size={14} weight="fill" /> Free delivery over {formatMoney(site.shipping.freeOver)}</span>
                         </div>
                     </Reveal>
                 </section>
@@ -416,7 +420,7 @@ export default async function Home() {
                     ].map((step, index) => (
                         <div key={step.title} className="step-card">
                             <span className="step-num" aria-hidden="true">{index + 1}</span>
-                            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mint text-brandtext"><step.Icon size={24} weight="duotone" aria-hidden="true" /></span>
+                            <IconBadge icon={step.Icon} size={48} iconSize={24} />
                             <h3 className="mt-4 text-lg font-bold text-ink">{step.title}</h3>
                             <p className="mt-1.5 text-sm leading-6 text-body">{step.text}</p>
                         </div>
