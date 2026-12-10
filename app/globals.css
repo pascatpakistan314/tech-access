@@ -624,3 +624,9 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 .chip-out .chip-dot { background: #94A3B8; }
 .chip-budget .chip-dot { background: #EAB308; }
 .chip-warranty .chip-dot { background: #2563EB; }
+
+/* ---- Round 5: gallery well and ordering steps ---- */
+.gallery-well { border-radius: 24px; border: 1px solid #EAEFF4; background: radial-gradient(120% 90% at 50% 20%, #FFFFFF 0%, #F4F6F9 70%, #ECEFF3 100%); }
+.gallery-well img { filter: drop-shadow(0 24px 28px rgb(11 27 43 / 0.16)); }
+.step-card { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid #EAEFF4; background: #fff; padding: 1.5rem; box-shadow: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 24px -18px rgb(11 27 43 / 0.25); }
+.step-num { position: absolute; right: 1rem; top: 0.25rem; font-family: var(--font-display, inherit); font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--c-mint2); }

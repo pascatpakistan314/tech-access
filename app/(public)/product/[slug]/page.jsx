@@ -17,7 +17,7 @@ import { formatMoney } from "@/lib/money";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { featureBullets, specsFromProduct, splitDescription, subtitleFromShort, videoFromHtml } from "@/lib/product-facts";
 import { absoluteImage, absoluteUrl, pageMetadata } from "@/lib/seo";
-import { IconArrowRight, IconCheck, IconCheckCircle, IconWhatsApp } from "@/components/site/icons";
+import { IconArrowRight, IconCheck, IconCheckCircle, IconChecked, IconMoney, IconReturns, IconShield, IconTag, IconTruck, IconWhatsApp } from "@/components/site/icons";
 import Reveal from "@/components/site/Reveal";
 import TrustStrip from "@/components/site/TrustStrip";
 import Badge from "@/components/site/Badge";
@@ -45,6 +45,8 @@ export async function generateMetadata({ params }) {
 }
 
 // Used only when WooCommerce has no description, so the page never ships without a meta description.
+const escapeText = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function fallbackDescription(product) {
     const where = product.categoryName ? ` from our ${product.categoryName} range` : "";
     const price = product.price > 0 ? ` for ${formatMoney(product.price)}` : "";
@@ -103,21 +105,46 @@ export default async function ProductPage({ params }) {
             reviewCount: product.reviewCount,
         };
     }
+    // Store facts shown beside the description when WooCommerce has no specifications for the product.
+    const glance = [
+        product.categoryName ? { name: "Category", value: product.categoryName, Icon: IconTag } : null,
+        { name: "Availability", value: product.inStock ? "In stock, ready to ship" : "Out of stock", Icon: IconChecked },
+        { name: "Delivery", value: `Multan ${site.shipping.multanDays}, other cities ${site.shipping.otherDays}`, Icon: IconTruck },
+        { name: "Payment", value: "Cash on delivery all over Pakistan", Icon: IconMoney },
+        { name: "Returns", value: `${site.returns.windowDays} days for defective, damaged or wrong items`, Icon: IconReturns },
+        { name: "Warranty", value: site.warrantyLine, Icon: IconShield },
+    ].filter(Boolean);
     const tabs = [
         {
             id: "description",
             label: "Product Description",
             content: (
-                <div className={specs.length ? "grid gap-6 lg:grid-cols-[1.4fr_0.8fr]" : ""}>
+                <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr]">
                     <div>
                         {description.lead && <p className="text-lg leading-7 text-ink">{description.lead}</p>}
                         {(description.body || !description.lead) && (
-                            <div className="product-copy text-ink" dangerouslySetInnerHTML={{ __html: sanitizeHtml(description.body || product.descriptionHtml || `<p>${product.description}</p>`) }} />
+                            <div className="product-copy text-ink" dangerouslySetInnerHTML={{ __html: sanitizeHtml(description.body || product.descriptionHtml || `<p>${escapeText(product.description || fallbackDescription(product))}</p>`) }} />
                         )}
                     </div>
+                    {specs.length === 0 && (
+                        <aside className="h-fit rounded-card bg-surface p-5">
+                            <h2 className="font-sans text-base font-semibold tracking-normal text-ink">At a glance</h2>
+                            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                                {glance.map((fact) => (
+                                    <li key={fact.name} className="flex items-start gap-3">
+                                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-brandtext shadow-sm"><fact.Icon size={20} weight="duotone" aria-hidden="true" /></span>
+                                        <p className="min-w-0">
+                                            <span className="block text-xs font-semibold uppercase tracking-wider text-muted">{fact.name}</span>
+                                            <span className="mt-0.5 block text-sm font-medium leading-5 text-ink">{fact.value}</span>
+                                        </p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </aside>
+                    )}
                     {specs.length > 0 && (
                         <aside className="h-fit rounded-card bg-mint p-4">
-                            <h3 className="font-semibold text-ink">Key specifications</h3>
+                            <h2 className="font-sans text-base font-semibold tracking-normal text-ink">Key specifications</h2>
                             <ul className="mt-3 space-y-2 text-sm">
                                 {specs.map((spec) => (
                                     <li key={spec.name} className="flex gap-2">
@@ -180,7 +207,7 @@ export default async function ProductPage({ params }) {
             ]} />
             <Breadcrumbs items={crumbs} />
             <div className="grid items-start gap-8 lg:grid-cols-2">
-                <Gallery images={product.images} name={product.name} saleLabel={onSale && savedPercent > 0 ? `-${savedPercent}%` : ""} video={video} />
+                <div className="lg:sticky lg:top-44"><Gallery images={product.images} name={product.name} saleLabel={onSale && savedPercent > 0 ? `-${savedPercent}%` : ""} video={video} /></div>
                 <div>
                     {pageBadges.length > 0 && (
                         <div className="mb-3 flex flex-wrap gap-1.5">

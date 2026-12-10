@@ -70,4 +70,13 @@ Built after reviewing 16 Pakistani stores (Login, Ronin, Amaze, Zero Lifestyle a
 
 Checks: build and lint pass; W3C checker 0 errors and 0 warnings on 7 page types; 10 of 10 browser tests pass.
 
+## Round 4 (December 2026): hero, signature look, product page depth
+
+- Hero: larger product stage, per-slide colour field, "Starting at" price taken from the slide's products, one button.
+- Category tiles: the product photo rises out of the top edge of each tile.
+- Product cards: old price and discount on one line above a larger price.
+- Product page: square studio gallery that stays in view on desktop, "At a glance" store facts beside the description, a fallback description when WooCommerce has none, WhatsApp block above empty reviews.
+- Home: "Ordering is simple" three-step section, larger section headings, alternating bands.
+- Checks: ESLint clean, production build passes, W3C 0 errors and 0 warnings on home, product, category, shop, cart, checkout and search, 10 of 10 browser tests pass.
+
 Prepared by Pascat Graphics & Marketing Company

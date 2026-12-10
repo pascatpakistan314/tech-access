@@ -41,7 +41,7 @@ export default function Gallery({ images = [], name, saleLabel = '', video = '' 
     }
 
     return (
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
             {/* Phones: the photo comes first and the thumbnails sit under it. From sm up they run down the left. */}
             <div className="order-2 flex gap-2 overflow-x-auto pb-1 sm:order-1 sm:flex-col sm:pb-0">
                 {slides.map((slide, index) => (
@@ -54,7 +54,7 @@ export default function Gallery({ images = [], name, saleLabel = '', video = '' 
                     </button>
                 ))}
             </div>
-            <div className="relative order-1 flex aspect-square max-h-[26rem] w-full flex-1 items-center justify-center rounded-card border border-line bg-white p-3 sm:order-2 sm:aspect-auto sm:h-80 sm:max-h-none md:h-[28rem] md:p-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="gallery-well relative order-1 flex aspect-square w-full flex-1 items-center justify-center p-4 sm:order-2 md:p-10" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
                 {saleLabel && <span className="badge badge-sale badge-md absolute left-4 top-4">{saleLabel}</span>}
                 {current.video ? (
                     <a href={current.src} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Play video</a>

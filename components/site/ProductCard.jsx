@@ -66,11 +66,13 @@ export default function ProductCard({ product, priority = false, headingLevel = 
             </Link>
             <div className="mt-auto flex items-end justify-between gap-2 px-1.5 pb-1 pt-2">
                 <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-x-1.5">
-                        <span data-product-price className="tabular whitespace-nowrap text-base font-bold leading-6 text-ink sm:text-xl">{formatMoney(product.price)}</span>
-                        {onSale && percent > 0 && <span className="whitespace-nowrap rounded-full bg-sale-soft px-1.5 py-px text-[11px] font-bold text-sale-ink">-{percent}%</span>}
-                    </p>
-                    {onSale && <p className="text-xs text-muted"><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></p>}
+                    {onSale && (
+                        <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
+                            <span><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></span>
+                            {percent > 0 && <span className="rounded-full bg-sale-soft px-1.5 py-px text-[11px] font-bold text-sale-ink">-{percent}%</span>}
+                        </p>
+                    )}
+                    <p data-product-price className="tabular whitespace-nowrap text-lg font-extrabold leading-6 tracking-tight text-ink sm:text-[22px] sm:leading-7">{formatMoney(product.price)}</p>
                 </div>
                 <AddToCart product={product} variant="card" />
             </div>

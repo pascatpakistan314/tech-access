@@ -10,7 +10,7 @@ import { getCatalog, getRecentReviews } from "@/lib/catalog";
 import { coverProduct } from "@/lib/category-covers";
 import { imageAlt, mediaSrc } from "@/lib/media";
 import { formatMoney } from "@/lib/money";
-import { IconArrowRight, IconClock, IconTag, IconTruck, IconWhatsApp, IconZap } from "@/components/site/icons";
+import { IconArrowRight, IconBag, IconChecked, IconClock, IconMoney, IconTag, IconTruck, IconWhatsApp, IconZap } from "@/components/site/icons";
 import Image from "next/image";
 import Link from "next/link";
 import TabRail from "@/components/site/TabRail";
@@ -404,6 +404,25 @@ export default async function Home() {
                     </ul>
                 </section>
             )}
+
+            {/* How ordering works: three steps, store facts only */}
+            <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+                <SectionHead eyebrow="Cash on delivery" title="Ordering is simple" />
+                <Reveal className="stagger grid gap-3 sm:gap-4 md:grid-cols-3">
+                    {[
+                        { Icon: IconBag, title: "Order in a minute", text: "Add to cart and check out without an account, or send your order on WhatsApp." },
+                        { Icon: IconChecked, title: "We confirm and pack", text: "We confirm your order, check the item and pack it in Multan." },
+                        { Icon: IconMoney, title: "Pay when it arrives", text: `Cash on delivery in every city. ${site.shipping.multanDays} in Multan, ${site.shipping.otherDays} elsewhere.` },
+                    ].map((step, index) => (
+                        <div key={step.title} className="step-card">
+                            <span className="step-num" aria-hidden="true">{index + 1}</span>
+                            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mint text-brandtext"><step.Icon size={24} weight="duotone" aria-hidden="true" /></span>
+                            <h3 className="mt-4 text-lg font-bold text-ink">{step.title}</h3>
+                            <p className="mt-1.5 text-sm leading-6 text-body">{step.text}</p>
+                        </div>
+                    ))}
+                </Reveal>
+            </section>
 
             {/* Order help */}
             <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
