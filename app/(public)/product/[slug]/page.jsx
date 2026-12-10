@@ -36,11 +36,18 @@ export async function generateMetadata({ params }) {
     const customTitle = product.metaTitle && product.metaTitle !== product.name
     return pageMetadata({
         title: customTitle ? { absolute: product.metaTitle } : product.name,
-        description: product.metaDescription || product.description,
+        description: product.metaDescription || product.description || fallbackDescription(product),
         path: `/product/${product.slug}`,
         image: product.images?.[0],
         alt: product.images?.[0]?.alt || product.name,
     });
+}
+
+// Used only when WooCommerce has no description, so the page never ships without a meta description.
+function fallbackDescription(product) {
+    const where = product.categoryName ? ` from our ${product.categoryName} range` : "";
+    const price = product.price > 0 ? ` for ${formatMoney(product.price)}` : "";
+    return `Buy the ${product.name}${where}${price}. Cash on delivery across Pakistan, dispatched from Multan, with 7-day returns on defective items.`;
 }
 
 export default async function ProductPage({ params }) {
@@ -76,7 +83,7 @@ export default async function ProductPage({ params }) {
         "@context": "https://schema.org",
         "@type": "Product",
         name: product.name,
-        description: product.metaDescription || product.description,
+        description: product.metaDescription || product.description || fallbackDescription(product),
         sku: product.id,
         image: image ? [image] : undefined,
         category: product.categoryName,
