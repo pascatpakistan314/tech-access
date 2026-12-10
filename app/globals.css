@@ -560,70 +560,44 @@ h1, h2, h3, .page-title, .font-display { font-family: var(--font-tight), var(--f
 html[data-overlay-open="true"],
 html[data-overlay-open="true"] body { overflow: hidden; }
 
-/* ---- Badge set (one pill, 11px bold capitals, optional icon) ---- */
+/* ---- Badge set: compact foil tags, tracked capitals, a hairline highlight; colour carries the meaning ---- */
 .badge {
-    display: inline-flex; align-items: center; gap: 0.25rem;
-    min-height: 1.5rem; padding: 0.125rem 0.625rem; border-radius: 9999px;
-    font-size: 0.6875rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 0.3125rem;
+    min-height: 1.5rem; padding: 0.125rem 0.625rem; border-radius: 8px;
+    font-size: 0.65625rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
-.badge-md { min-height: 1.875rem; padding: 0.25rem 0.75rem; font-size: 0.75rem; }
-.badge-sale { background: var(--c-sale); color: #fff; }
-.badge-dark { background: var(--c-navy); color: #fff; }
-.badge-new { background: var(--c-brand); color: #fff; }
-.badge-free { background: #fff; color: var(--c-brandtext); box-shadow: inset 0 0 0 1px #86EFAC; }
-.badge-low { background: var(--c-amber); color: var(--c-amber-ink); }
-.badge-budget { background: #FDE68A; color: #713F12; }
-.badge-warranty { background: #DBEAFE; color: #1E40AF; }
+.badge-md { min-height: 1.875rem; padding: 0.25rem 0.75rem; font-size: 0.6875rem; border-radius: 9px; }
+.badge-sale { background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 6px 14px -8px rgb(185 28 28 / 0.7); }
+.badge-dark { background: linear-gradient(135deg, #16283B 0%, #0B1B2B 100%); color: #fff; box-shadow: inset 0 0 0 1px rgb(245 183 49 / 0.45), 0 6px 14px -8px rgb(11 27 43 / 0.7); }
+.badge-dark svg { color: #F5B731; }
+.badge-new { background: linear-gradient(135deg, #22A455 0%, #15803D 100%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 6px 14px -8px rgb(21 128 61 / 0.7); }
+.badge-free { background: #F0FDF4; color: var(--c-brandtext); box-shadow: inset 0 0 0 1px rgb(21 128 61 / 0.28); }
+.badge-low { background: linear-gradient(135deg, #FDE9B8 0%, #FBD27A 100%); color: var(--c-amber-ink); box-shadow: inset 0 0 0 1px rgb(180 83 9 / 0.2); }
+.badge-budget { background: linear-gradient(135deg, #FDE68A 0%, #F8CB4A 100%); color: #713F12; box-shadow: inset 0 0 0 1px rgb(113 63 18 / 0.15); }
+.badge-warranty { background: #EFF6FF; color: #1E40AF; box-shadow: inset 0 0 0 1px rgb(30 64 175 / 0.22); }
 .badge-out { background: #F1F5F9; color: #475569; box-shadow: inset 0 0 0 1px #CBD5E1; }
-.badge-cod { background: #fff; color: var(--c-brandtext); box-shadow: inset 0 0 0 1px var(--c-brand); }
-
-/* Product page price block: price, was-price and saving read as one unit, between two hairlines. */
-.price-panel { padding: 14px 0; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
-
-/* Second product photo on hover, mouse devices only. Touch screens keep the first photo. */
-.product-photo-alt { opacity: 0; transition: opacity 260ms ease; }
-@media (hover: none) { .product-photo-alt { display: none; } }
-@media (hover: hover) {
-    .product-card:hover .has-alt .product-photo { opacity: 0; }
-    .product-card:hover .has-alt .product-photo-alt { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .product-photo-alt { transition: none; } }
-@media (hover: hover) { .has-alt .product-photo { transition: opacity 260ms ease, transform 220ms ease; } }
-
-/* Department pill tabs on the home page. */
-.tab-rail { scrollbar-width: none; }
-.tab-rail::-webkit-scrollbar { display: none; }
-.tab-pill { flex: none; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--c-line); background: #fff; color: var(--c-ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-.tab-pill:hover { border-color: var(--c-brand); }
-.tab-pill.is-active { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
-.tab-pill:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; }
-
-/* Premium card finish: softer edge, deeper lift, light sweep across the photo well on hover. */
-.product-card { border-color: #EAEFF4; box-shadow: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 24px -18px rgb(11 27 43 / 0.25); }
-.photo-well { position: relative; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .product-card:hover { box-shadow: 0 2px 4px rgb(11 27 43 / 0.05), 0 24px 40px -22px rgb(11 27 43 / 0.38); }
-    .photo-well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform 700ms ease; pointer-events: none; }
-    .product-card:hover .photo-well::after { transform: translateX(120%); }
-}
-
-/* Desktop: the header follows the page. The navy utility bar (40px) slides away; the rest stays, lightly frosted. */
-@media (min-width: 768px) {
-    .site-header { position: sticky; top: -40px; z-index: 40; background: rgb(255 255 255 / 0.92); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); }
-    html { scroll-padding-top: 140px; }
-}
+.badge-cod { background: #fff; color: var(--c-brandtext); box-shadow: inset 0 0 0 1px rgb(21 128 61 / 0.45); }
 
 /* Premium grid: neutral studio photo wells, larger radius, one glass status chip, discount beside the price. */
 .product-card { border-radius: 20px; border-color: #EDF0F3; }
 .product-card .photo-well { border-radius: 14px; background: linear-gradient(180deg, #F7F8FA 0%, #ECEEF1 100%); }
-.chip-glass { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 10px; border-radius: 9999px; background: rgb(255 255 255 / 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 2px rgb(11 27 43 / 0.10); color: var(--c-ink); font-size: 11px; line-height: 1; font-weight: 700; white-space: nowrap; }
-.chip-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--c-brand); }
-.chip-dark .chip-dot { background: #F59E0B; }
-.chip-low .chip-dot { background: var(--c-sale); }
-.chip-out .chip-dot { background: #94A3B8; }
-.chip-budget .chip-dot { background: #EAB308; }
-.chip-warranty .chip-dot { background: #2563EB; }
+.chip-glass { --chip: var(--c-brand); position: relative; display: inline-flex; align-items: center; min-height: 24px; padding: 3px 10px 3px 12px; border-radius: 8px; background: linear-gradient(135deg, rgb(22 40 59 / 0.92) 0%, rgb(11 27 43 / 0.92) 100%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 14px -8px rgb(11 27 43 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.08); color: #fff; font-size: 10px; line-height: 1; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.chip-glass::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--chip) 70%, #fff) 0%, var(--chip) 100%); }
+.chip-new { --chip: #22C55E; }
+.chip-dark { --chip: #F5B731; }
+.chip-free { --chip: #22C55E; }
+.chip-low { --chip: #EF4444; }
+.chip-out { --chip: #94A3B8; }
+.chip-budget { --chip: #F5B731; }
+.chip-warranty { --chip: #3B82F6; }
+.off-tag { display: inline-flex; align-items: center; border-radius: 6px; padding: 2px 6px; font-size: 10px; line-height: 12px; font-weight: 800; letter-spacing: 0.06em; color: #fff; background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25); }
+
+/* Icon tiles: soft gradient, hairline ring, tinted shadow */
+.icon-badge { box-shadow: inset 0 0 0 1px rgb(21 128 61 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 16px -10px rgb(21 128 61 / 0.55); }
+.icon-badge.tile-mint { background: linear-gradient(145deg, #F3FEF7 0%, #D3F5E0 100%); }
+.icon-badge.tile-navy { background: linear-gradient(145deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.05) 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.icon-badge.tile-white { background: #fff; }
 
 /* ---- Round 5: gallery well and ordering steps ---- */
 .gallery-well { border-radius: 24px; border: 1px solid #EAEFF4; background: radial-gradient(120% 90% at 50% 20%, #FFFFFF 0%, #F4F6F9 70%, #ECEFF3 100%); }

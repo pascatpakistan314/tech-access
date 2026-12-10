@@ -226,7 +226,7 @@ export default async function ProductPage({ params }) {
                             {onSale && savedPercent > 0 && (
                                 <p className="flex items-center gap-2 text-sm">
                                     <span className="text-muted line-through"><span className="sr-only">Was </span>{formatMoney(product.mrp)}</span>
-                                    <span className="rounded-full bg-sale-soft px-2.5 py-0.5 text-xs font-semibold text-sale-ink">Save {formatMoney(saved)} ({savedPercent}%)</span>
+                                    <span className="off-tag !px-2.5 !py-1 !text-[11px]">Save {formatMoney(saved)} ({savedPercent}%)</span>
                                 </p>
                             )}
                         </div>

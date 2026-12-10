@@ -123,9 +123,9 @@ export const IconYoutube = make(YoutubeLogo, 'Youtube')
 
 // Feature icon: duotone glyph on a soft mint tile. `tone` picks the tile colour.
 const TONES = {
-    mint: 'bg-mint text-brandtext',
-    navy: 'bg-white/10 text-accent',
-    white: 'bg-white text-brandtext',
+    mint: 'tile-mint text-brandtext',
+    navy: 'tile-navy text-accent',
+    white: 'tile-white text-brandtext',
     plain: 'text-icon',
 }
 

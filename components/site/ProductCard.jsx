@@ -28,7 +28,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
             </div>
             {status && (
                 <div className="card-chip pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
-                    <span className={`chip-glass chip-${status.tone}`}><span className="chip-dot" aria-hidden="true" />{status.label}</span>
+                    <span className={`chip-glass chip-${status.tone}`}>{status.label}</span>
                 </div>
             )}
             <Link href={`/product/${product.slug}`} className="card-link flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
@@ -69,7 +69,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
                     {onSale && (
                         <p className="flex items-center gap-1 whitespace-nowrap text-xs text-muted">
                             <span><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></span>
-                            {percent > 0 && <span className="rounded-full bg-sale-soft px-1.5 py-px text-[11px] font-bold text-sale-ink">-{percent}%</span>}
+                            {percent > 0 && <span className="off-tag"><span aria-hidden="true"><span className="hidden sm:inline">{percent}% OFF</span><span className="sm:hidden">-{percent}%</span></span><span className="sr-only">Save {percent} percent</span></span>}
                         </p>
                     )}
                     <p data-product-price className="tabular whitespace-nowrap text-lg font-extrabold leading-6 tracking-tight text-ink sm:text-[19px] sm:leading-7 xl:text-[22px]">{formatMoney(product.price)}</p>
