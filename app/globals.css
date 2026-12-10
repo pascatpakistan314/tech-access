@@ -630,3 +630,21 @@ html[data-overlay-open="true"] body { overflow: hidden; }
 .gallery-well img { filter: drop-shadow(0 24px 28px rgb(11 27 43 / 0.16)); }
 .step-card { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid #EAEFF4; background: #fff; padding: 1.5rem; box-shadow: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 24px -18px rgb(11 27 43 / 0.25); }
 .step-num { position: absolute; right: 1rem; top: 0.25rem; font-family: var(--font-display, inherit); font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--c-mint2); }
+
+/* ---- Listing options: view switch, price bands, list view ---- */
+.view-switch { display: inline-flex; gap: 0.25rem; border: 0; padding: 0; margin: 0; }
+.view-switch label { display: inline-flex; height: 2.75rem; width: 2.75rem; cursor: pointer; align-items: center; justify-content: center; border-radius: 12px; background: var(--c-surface); color: var(--c-muted); transition: background-color 150ms ease, color 150ms ease; }
+.view-switch label:hover { color: var(--c-ink); }
+.view-switch label:has(input:checked) { background: var(--c-navy); color: #fff; }
+.view-switch label:has(input:focus-visible) { outline: 2px solid var(--c-brand); outline-offset: 2px; }
+.band-chip { display: inline-flex; min-height: 2.75rem; align-items: center; border-radius: 9999px; border: 1px solid var(--c-line); background: #fff; padding: 0 0.875rem; font-size: 0.8125rem; font-weight: 600; color: var(--c-ink); }
+.band-chip:hover { border-color: var(--c-brand); color: var(--c-brandtext); }
+.band-chip.is-on { border-color: var(--c-navy); background: var(--c-navy); color: #fff; }
+.view-list .product-card { flex-direction: row; align-items: stretch; gap: 0.75rem; }
+.view-list .card-link { flex: 1 1 0; min-width: 0; height: auto; flex-direction: row; align-items: center; gap: 0.875rem; }
+.view-list .photo-well { width: 6.5rem; flex-shrink: 0; }
+.view-list .card-link > div:last-child { min-width: 0; overflow: hidden; padding-top: 0; }
+.view-list .card-foot { flex-shrink: 0; }
+.view-list .card-foot { margin-top: 0; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0.5rem; padding-top: 3.25rem; text-align: right; }
+.view-list .card-chip { left: 0.75rem; top: 0.75rem; }
+@media (min-width: 640px) { .view-list .photo-well { width: 9rem; } .view-list .card-foot { flex-direction: row; align-items: flex-end; gap: 1rem; } }

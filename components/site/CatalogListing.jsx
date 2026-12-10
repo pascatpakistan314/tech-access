@@ -33,6 +33,18 @@ export default function CatalogListing({
 }) {
     const start = result.total === 0 ? 0 : (result.page - 1) * result.perPage + 1
     const end = Math.min(result.total, result.page * result.perPage)
+    const base = values.q ? `${action}?q=${encodeURIComponent(values.q)}` : action
+    const join = base.includes('?') ? '&' : '?'
+    // Quick price bands, shown only where the listing has products in range.
+    const bands = [
+        { label: 'Under Rs 1,000', min: '', max: '1000' },
+        { label: 'Rs 1,000 to 3,000', min: '1000', max: '3000' },
+        { label: 'Rs 3,000 to 5,000', min: '3000', max: '5000' },
+        { label: 'Over Rs 5,000', min: '5000', max: '' },
+    ].filter((band) => (band.min === '' || Number(band.min) < priceBounds.max) && (band.max === '' || Number(band.max) > priceBounds.min))
+    const bandHref = (band) => `${base}${join}${[band.min && `min=${band.min}`, band.max && `max=${band.max}`].filter(Boolean).join('&')}#products`
+    const filtered = (values.min !== '' && Number(values.min) > priceBounds.min) || (values.max !== '' && Number(values.max) < priceBounds.max) || values.instock === '1' || values.outstock === '1' || Boolean(values.brand)
+    const gridClass = values.view === 'list' ? 'view-list grid grid-cols-1 gap-3' : values.view === 'large' ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' : 'grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4'
     return (
         <div className="bg-white">
             <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -51,6 +63,18 @@ export default function CatalogListing({
                     {values.q ? <input type="hidden" name="q" value={values.q} /> : null}
                     <div className={`grid items-start gap-6 ${hideFilters ? '' : 'lg:grid-cols-[15rem_1fr]'}`}>
                         {!hideFilters && <FilterDrawer>
+                            {filtered && <Link href={`${base}#products`} className="btn btn-dark mb-4 w-full">Clear all filters</Link>}
+                            {bands.length > 1 && (
+                                <div className="mb-5">
+                                    <p className="text-sm font-semibold text-ink">Shop by price</p>
+                                    <ul className="mt-2 flex flex-wrap gap-2">
+                                        {bands.map((band) => {
+                                            const on = String(values.min || '') === band.min && String(values.max || '') === band.max
+                                            return <li key={band.label}><Link href={bandHref(band)} aria-current={on ? 'true' : undefined} className={`band-chip${on ? ' is-on' : ''}`}>{band.label}</Link></li>
+                                        })}
+                                    </ul>
+                                </div>
+                            )}
                             <PriceFields minBound={priceBounds.min} maxBound={priceBounds.max} min={values.min} max={values.max} />
                             {sidebarCategories.length > 0 && (
                                 <div className="mt-6">
@@ -94,7 +118,7 @@ export default function CatalogListing({
                         <div id="products" className="min-w-0 pb-4">
                             {!hideFilters && <ListingToolbar values={values} total={result.total} start={start} end={end} hasQuery={hasQuery} hasReviews={hasReviews} />}
                             {result.items.length ? (
-                                <Reveal className="stagger grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+                                <Reveal className={`stagger ${gridClass}`}>
                                     {result.items.map((product) => <ProductCard key={product.id} product={product} headingLevel={2} />)}
                                 </Reveal>
                             ) : (

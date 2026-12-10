@@ -23,15 +23,15 @@ export default function ProductCard({ product, priority = false, headingLevel = 
     const category = typeof product.categoryName === 'string' ? product.categoryName : ''
     return (
         <article className="product-card group relative flex h-full flex-col p-2.5 sm:p-3">
-            <div className="absolute right-4 top-4 z-10 sm:right-5 sm:top-5">
+            <div className="card-wish absolute right-4 top-4 z-10 sm:right-5 sm:top-5">
                 <WishlistButton id={product.id} name={product.name} compact />
             </div>
             {status && (
-                <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
+                <div className="card-chip pointer-events-none absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
                     <span className={`chip-glass chip-${status.tone}`}><span className="chip-dot" aria-hidden="true" />{status.label}</span>
                 </div>
             )}
-            <Link href={`/product/${product.slug}`} className="flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            <Link href={`/product/${product.slug}`} className="card-link flex h-full flex-col rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                 <div className={`photo-well relative flex aspect-square w-full items-center justify-center overflow-hidden${altSrc && altSrc !== src ? ' has-alt' : ''}`}>
                     {src ? (
                         <Image
@@ -64,7 +64,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
                     <Stars rating={product.averageRating} count={product.reviewCount} />
                 </div>
             </Link>
-            <div className="mt-auto flex items-end justify-between gap-2 px-1.5 pb-1 pt-2">
+            <div className="card-foot mt-auto flex items-end justify-between gap-2 px-1.5 pb-1 pt-2">
                 <div className="min-w-0">
                     {onSale && (
                         <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
