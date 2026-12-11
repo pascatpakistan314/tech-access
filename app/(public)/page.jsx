@@ -211,7 +211,7 @@ export default async function Home() {
             {catalog.error && <p role="alert" className="mx-auto mt-4 max-w-7xl px-4 text-sm text-danger">{catalog.error}</p>}
 
             {/* Hero: one real product, real price, plus two store-fact tiles */}
-            <div className="mx-auto mt-5 grid max-w-7xl gap-4 px-4 sm:px-6 lg:grid-cols-[1.9fr_1fr]">
+            <div className="mx-auto mt-5 grid max-w-7xl gap-4 px-4 sm:px-6">
                 {slides.length > 0 ? (
                     <HeroSlider slides={slides} />
                 ) : hero ? (
@@ -245,7 +245,7 @@ export default async function Home() {
                     </div>
                 )}
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="grid gap-4 sm:grid-cols-2">
                     <Link href={`/shop?max=${site.dealsUnder}`} className="lift relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-card bg-[#FDE68A] p-6">
                         <span className="relative z-10">
                             <span className="block font-display text-[34px] font-extrabold leading-[1.02] text-ink sm:text-[40px]">{formatMoney(site.dealsUnder)}<br />or less</span>

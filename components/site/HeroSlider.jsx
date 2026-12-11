@@ -154,7 +154,7 @@ export default function HeroSlider({ slides = [] }) {
                                     <IconArrowRight size={14} className="shrink-0" />
                                 </Link>
                             )}
-                            <Stage items={slide.items} priority={slideIndex === 0} animate lead className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[600px]" />
+                            <Stage items={slide.items} priority={slideIndex === 0} animate lead className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[520px]" />
                         </div>
                     )
                 })}
