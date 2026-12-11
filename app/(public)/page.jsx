@@ -128,6 +128,7 @@ export default async function Home() {
         ...slide,
         from: slide.products.length ? Math.min(...slide.products.map((product) => Number(product.price) || 0).filter(Boolean)) : 0,
         items: slide.products.map(cut),
+        lead: slide.products[0] ? { name: slide.products[0].name, price: Number(slide.products[0].price) || 0, href: `/product/${slide.products[0].slug}` } : null,
     })).filter((slide) => slide.items.length > 0);
 
     const deals = inStock.filter((product) => product.price > 0 && product.price <= site.dealsUnder).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name));

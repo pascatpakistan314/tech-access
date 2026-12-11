@@ -70,7 +70,7 @@ export default function ProductCard({ product, priority = false, headingLevel = 
                     {onSale && (
                         <p className="flex items-center gap-1 whitespace-nowrap text-xs text-muted">
                             <span><span className="sr-only">Was </span><span className="line-through">{formatMoney(product.mrp)}</span></span>
-                            {percent > 0 && <span className="off-tag"><span aria-hidden="true"><span className="hidden sm:inline">{percent}% OFF</span><span className="sm:hidden">-{percent}%</span></span><span className="sr-only">Save {percent} percent</span></span>}
+                            {percent > 0 && <span className="off-tag"><span aria-hidden="true"><span className="off-long">{percent}% OFF</span><span className="off-short">-{percent}%</span></span><span className="sr-only">Save {percent} percent</span></span>}
                         </p>
                     )}
                     <p data-product-price className="tabular whitespace-nowrap text-lg font-extrabold leading-6 tracking-tight text-ink sm:text-[19px] sm:leading-7 xl:text-[22px]">{formatMoney(product.price)}</p>

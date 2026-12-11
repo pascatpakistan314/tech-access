@@ -21,6 +21,8 @@ import {
     Wrench,
     CaretLeft,
     CaretRight,
+    Pause,
+    Play,
     Check,
     CheckCircle,
     Clock,
@@ -86,6 +88,8 @@ export const IconMenu = make(List, 'Menu')
 export const IconCaretDown = make(CaretDown, 'CaretDown')
 export const IconCaretLeft = make(CaretLeft, 'CaretLeft')
 export const IconCaretRight = make(CaretRight, 'CaretRight')
+export const IconPause = make(Pause, 'Pause')
+export const IconPlay = make(Play, 'Play')
 export const IconArrowRight = make(ArrowRight, 'ArrowRight')
 export const IconCheck = make(Check, 'Check')
 export const IconCheckCircle = make(CheckCircle, 'CheckCircle')

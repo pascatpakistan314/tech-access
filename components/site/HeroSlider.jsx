@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { IconArrowRight, IconZap } from './icons'
+import { useEffect, useRef, useState } from 'react'
+import { IconArrowRight, IconCaretLeft, IconCaretRight, IconPause, IconPlay, IconZap } from './icons'
 import { formatMoney } from '@/lib/money'
 
 // Positions on the stage for up to four real cut-out photos (percent of the stage box).
@@ -48,13 +48,36 @@ export function Stage({ items = [], priority = false, className = '', animate = 
 
 export default function HeroSlider({ slides = [] }) {
     const [index, setIndex] = useState(0)
+    const [paused, setPaused] = useState(false)
+    const [runs, setRuns] = useState(0)
+    const touch = useRef(null)
     const count = slides.length
+    const go = (step) => { if (count > 1) setIndex((value) => (value + step + count) % count) }
+    const togglePaused = () => { setPaused((value) => !value); setRuns((value) => value + 1) }
+    const onKeyDown = (event) => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); go(1) }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1) }
+    }
+    const onTouchStart = (event) => {
+        const point = event.touches[0]
+        touch.current = point ? { x: point.clientX, y: point.clientY } : null
+    }
+    const onTouchEnd = (event) => {
+        const start = touch.current
+        const point = event.changedTouches[0]
+        touch.current = null
+        if (!start || !point) return
+        const dx = point.clientX - start.x
+        const dy = point.clientY - start.y
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+        go(dx < 0 ? 1 : -1)
+    }
     // Autoplay: advance every 6s on desktop and mobile. Only pauses while the tab is hidden.
     // It does not pause on hover (a desktop mouse often rests over the hero) or for reduced
     // motion (reduced motion only removes the float and the fade). Changing the slide by hand
     // restarts the 6s countdown.
     useEffect(() => {
-        if (count < 2) return undefined
+        if (count < 2 || paused) return undefined
         let onVisible = null
         const timer = window.setTimeout(() => {
             if (document.visibilityState === 'visible') {
@@ -73,7 +96,7 @@ export default function HeroSlider({ slides = [] }) {
             window.clearTimeout(timer)
             if (onVisible) document.removeEventListener('visibilitychange', onVisible)
         }
-    }, [count, index])
+    }, [count, index, paused])
     if (!count) return null
     return (
         <div
@@ -81,6 +104,9 @@ export default function HeroSlider({ slides = [] }) {
             aria-roledescription="carousel"
             aria-label="Featured"
             className="navy-panel hero-in"
+            onKeyDown={onKeyDown}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
         >
             <div className="hero-bgs" aria-hidden="true">
                 {slides.map((slide, slideIndex) => (
@@ -120,6 +146,14 @@ export default function HeroSlider({ slides = [] }) {
                                     <li>Checked before dispatch</li>
                                 </ul>
                             </div>
+                            {slide.lead && slide.lead.price > 0 && (
+                                <Link href={slide.lead.href} className="hero-tag" aria-label={`${slide.lead.name}, ${formatMoney(slide.lead.price)}`}>
+                                    <span className="hero-tag-dot" aria-hidden="true" />
+                                    <span className="min-w-0 truncate">{slide.lead.name}</span>
+                                    <span className="tabular shrink-0 font-bold text-accent">{formatMoney(slide.lead.price)}</span>
+                                    <IconArrowRight size={14} className="shrink-0" />
+                                </Link>
+                            )}
                             <Stage items={slide.items} priority={slideIndex === 0} animate lead className="mx-auto aspect-[1.15] w-full max-w-[460px] md:-mr-4 md:aspect-[1.02] md:max-w-[600px]" />
                         </div>
                     )
@@ -139,10 +173,19 @@ export default function HeroSlider({ slides = [] }) {
                                 className="hero-count"
                             >
                                 <span className="tabular">{pad(slideIndex + 1)}</span>
-                                {active && <span className="hero-progress"><span key={index} className="hero-progress-fill" /></span>}
+                                {active && <span className="hero-progress"><span key={`${index}-${runs}`} className="hero-progress-fill" data-paused={paused ? 'true' : undefined} /></span>}
                             </button>
                         )
                     })}
+                </div>
+            )}
+            {count > 1 && (
+                <div className="hero-controls">
+                    <button type="button" className="hero-control hero-control-arrow" aria-label="Previous slide" onClick={() => go(-1)}><IconCaretLeft size={18} weight="bold" /></button>
+                    <button type="button" className="hero-control" aria-label={paused ? 'Play slides' : 'Pause slides'} aria-pressed={paused} onClick={togglePaused}>
+                        {paused ? <IconPlay size={16} weight="fill" /> : <IconPause size={16} weight="fill" />}
+                    </button>
+                    <button type="button" className="hero-control hero-control-arrow" aria-label="Next slide" onClick={() => go(1)}><IconCaretRight size={18} weight="bold" /></button>
                 </div>
             )}
         </div>
