@@ -188,6 +188,29 @@ export default async function ProductPage({ params }) {
             </div>
         ),
     });
+    // Product questions answered from store facts only; nothing here is invented per product.
+    const productFaqs = [
+        [`How much is delivery for the ${product.name}?`, `${formatMoney(site.shipping.multan)} in ${site.shipping.city} and ${formatMoney(site.shipping.pakistan)} for other cities. Orders over ${formatMoney(site.shipping.freeOver)} are delivered free.`],
+        ["How long does delivery take?", `${site.shipping.city}: ${site.shipping.multanDays}. Other cities: ${site.shipping.otherDays}. Deliveries run Monday to Saturday.`],
+        ["Can I pay cash on delivery?", "Yes. Cash on delivery is available nationwide, and we confirm every order on WhatsApp or by phone before dispatch."],
+        ["What if it arrives damaged, defective or wrong?", `${site.returnsLine}. Keep the original packaging and all accessories.`],
+        ["Is there a warranty?", `${site.warrantyLine}.`],
+        ["How do I know it will work with my phone, car or home?", "Send us a photo or the model name on WhatsApp and we will check before you order."],
+    ];
+    tabs.push({
+        id: "faqs",
+        label: "FAQs",
+        content: (
+            <div className="space-y-3">
+                {productFaqs.map(([question, answer]) => (
+                    <details key={question} className="faq">
+                        <summary>{question}<span className="faq-mark" aria-hidden="true" /></summary>
+                        <p>{answer}</p>
+                    </details>
+                ))}
+            </div>
+        ),
+    });
 
     return (
         <>
