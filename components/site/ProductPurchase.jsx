@@ -129,6 +129,16 @@ export default function ProductPurchase({ product, url, bullets = [] }) {
                 </div>
                 {inCart > 0 && <a href="/cart" className="mt-1 inline-flex min-h-11 w-full items-center justify-center text-xs text-brandtext underline">View cart ({inCart})</a>}
             </div>}
+            {/* Desktop: the buy bar follows the page once the price has scrolled out of view */}
+            {showSticky && <div data-sticky-desktop="true" className="buy-dock hidden md:flex" role="region" aria-label="Buy this product">
+                <p className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{product.name}</p>
+                <p className="shrink-0 leading-tight">
+                    <span className="block text-lg font-bold text-ink tabular">{formatMoney(product.price)}</span>
+                    {product.mrp > product.price && <span className="block text-xs text-muted line-through"><span className="sr-only">Was </span>{formatMoney(product.mrp)}</span>}
+                </p>
+                <div className="w-44 shrink-0"><AddToCart product={product} quantity={quantity} variant="buy" /></div>
+                <div className="w-36 shrink-0"><AddToCart product={product} quantity={quantity} variant="now" /></div>
+            </div>}
         </div>
     )
 }
